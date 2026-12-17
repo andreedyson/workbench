@@ -1,0 +1,29 @@
+{
+  "name": "workbench",
+  "version": "1.0.0",
+  "description": "Opinionated, portable AI coding skills for full-stack TypeScript (Next.js, Hono, Prisma, TanStack, Turborepo), anti-slop UI craft, and rigorous QA/release workflows.",
+  "author": {
+    "name": "Andre Edyson",
+    "url": "https://github.com/andreedyson"
+  },
+  "repository": "https://github.com/andreedyson/workbench",
+  "license": "MIT",
+  "skills": [
+    "skills/stack/hono-api",
+    "skills/stack/prisma-pg",
+    "skills/stack/nextjs-app",
+    "skills/stack/tanstack-data-ui",
+    "skills/stack/monorepo-turbo",
+    "skills/ui/refine-ui",
+    "skills/ui/layout-lab",
+    "skills/ui/design-memory",
+    "skills/ui/design-system",
+    "skills/workflow/bind-api",
+    "skills/workflow/flow-check",
+    "skills/workflow/guard-check",
+    "skills/workflow/ship-check",
+    "skills/workflow/preflight",
+    "skills/workflow/try-guide",
+    "skills/workflow/land-pr"
+  ]
+}
