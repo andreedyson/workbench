@@ -24,6 +24,7 @@
     "skills/workflow/ship-check",
     "skills/workflow/preflight",
     "skills/workflow/try-guide",
+    "skills/workflow/create-pr",
     "skills/workflow/land-pr"
   ]
 }

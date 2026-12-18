@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 16 skills globally
+# Install all 17 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (16 Skills)
+## Skill Catalog (17 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -65,6 +65,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`ship-check`](skills/workflow/ship-check/SKILL.md) | Pre-ship readiness with two modes: plain-language *User-Lens UX/Bug Audit* & *Spec/UAT Matrix* |
 | [`preflight`](skills/workflow/preflight/SKILL.md) | Inspects release deltas for deployment prerequisites: builds, lockfiles, migrations, envs, workers, flags, and smoke plan |
 | [`try-guide`](skills/workflow/try-guide/SKILL.md) | Writes a scannable manual QA route (account, exact sidebar path, URL, action → expected visible result) |
+| [`create-pr`](skills/workflow/create-pr/SKILL.md) | Creates or reformats PRs with reviewer-first English descriptions: TL;DR summary, behavioral changes without diff noise, verification route, and truthful checks |
 | [`land-pr`](skills/workflow/land-pr/SKILL.md) | Safe Git landing: fast-forward sync main (`pull`) or merge approved PR, sync default branch, and prune merged branches/worktrees |
 
 ---
@@ -79,6 +80,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | Check RBAC after permission changes | *"Run guard-check on the team billing routes for member vs admin"* | `guard-check` |
 | Audit an unreleased feature | *"Run ship-check as a real user on the new onboarding flow"* | `ship-check` |
 | Check deploy requirements | *"Run preflight against main before we deploy tonight"* | `preflight` |
+| Open a clean, reviewable PR | *"Create a PR for this branch with a clear description"* | `create-pr` |
 | Land an approved PR cleanly | *"Merge this PR to main, pull latest, and clean up merged branches"* | `land-pr` |
 
 ---
