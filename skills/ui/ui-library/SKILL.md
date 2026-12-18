@@ -4,9 +4,12 @@ description: >-
   Maintain a dev-only visual UI component showcase (like a mini shadcn/ui
   gallery) paired with an agent-readable CATALOG.md and REJECTED.md log. Keeps
   DESIGN.md lean, lets humans inspect approved patterns live in dev, and stops
-  agents from repeating previously rejected redesigns. Use when setting up a
-  component reference page, locking an approved UI pattern, logging a rejected
-  design, or consulting approved components before building UI.
+  agents from repeating previously rejected redesigns. Trigger automatically
+  whenever the user builds or redesigns any UI, mentions "ui library",
+  "component library", "design system page", "katalog komponen", "referensi
+  komponen", "lock komponen", "simpan pola UI", "jangan pakai desain ini
+  lagi", "catat desain ditolak", "rejected UI", "cek komponen yang ada", or
+  asks to see/add/update approved components.
 ---
 
 # UI Library
