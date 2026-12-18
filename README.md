@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 18 skills globally
+# Install all 19 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (18 Skills)
+## Skill Catalog (19 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -68,6 +68,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`create-pr`](skills/workflow/create-pr/SKILL.md) | Creates or reformats PRs with reviewer-first English descriptions: TL;DR summary, behavioral changes without diff noise, verification route, and truthful checks |
 | [`land-pr`](skills/workflow/land-pr/SKILL.md) | Safe Git landing: fast-forward sync main (`pull`) or merge approved PR, sync default branch, and prune merged branches/worktrees |
 | [`plain-feedback`](skills/workflow/plain-feedback/SKILL.md) | Short, plain-spoken feature feedback (~15-second scan) for planning, tradeoffs, reviews, and post-implementation summaries |
+| [`handoff`](skills/workflow/handoff/SKILL.md) | Summarizes a long or paused thread and generates a single copy-paste prompt to continue cleanly in a new thread |
 
 ---
 
@@ -83,6 +84,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | Check deploy requirements | *"Run preflight against main before we deploy tonight"* | `preflight` |
 | Open a clean, reviewable PR | *"Create a PR for this branch with a clear description"* | `create-pr` |
 | Land an approved PR cleanly | *"Merge this PR to main, pull latest, and clean up merged branches"* | `land-pr` |
+| Continue a long thread fresh | *"Wrap up this thread and give me a copy-paste prompt for a new thread"* | `handoff` |
 
 ---
 
