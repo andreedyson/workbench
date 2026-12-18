@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 17 skills globally
+# Install all 18 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (17 Skills)
+## Skill Catalog (18 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -67,6 +67,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`try-guide`](skills/workflow/try-guide/SKILL.md) | Writes a scannable manual QA route (account, exact sidebar path, URL, action → expected visible result) |
 | [`create-pr`](skills/workflow/create-pr/SKILL.md) | Creates or reformats PRs with reviewer-first English descriptions: TL;DR summary, behavioral changes without diff noise, verification route, and truthful checks |
 | [`land-pr`](skills/workflow/land-pr/SKILL.md) | Safe Git landing: fast-forward sync main (`pull`) or merge approved PR, sync default branch, and prune merged branches/worktrees |
+| [`plain-feedback`](skills/workflow/plain-feedback/SKILL.md) | Short, plain-spoken feature feedback (~15-second scan) for planning, tradeoffs, reviews, and post-implementation summaries |
 
 ---
 
