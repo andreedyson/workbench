@@ -2,28 +2,41 @@
 
 Use these as structural references—always write in English and omit any section that does not apply.
 
-## 1. Standard PR (Focused UI or Feature Change)
+## 1. UI / Behavior Change (Before → After Table + Collapsible File Map)
 
 ```markdown
 ## Summary
 Tightens the dashboard progress card and assessment header to remove filter clutter, prevent clipped semester badges, and balance the module grid.
 
+> [!NOTE]
+> UI-only refactor — no API, schema, or data-fetching changes.
+
 ## What Changed
-- **Homeroom Progress card** (`homeroom-filling-progress.tsx`, `homeroom-filling-row.tsx`)
-  - Moved the **"Remind N teachers"** action into the card header and made the search input full-width.
-  - Replaced the 5 filter pills with a single-line underline tab bar without scrollbars.
-  - Cleaned up row alignment: status dot + last-updated timestamp, segmented progress bar, and right-aligned outline **"Remind"** button.
-- **Module Bento** (`principal-dashboard.tsx`)
-  - Rebalanced the module section from a 5/7 split to a 6/6 bento layout.
-- **Assessment Header** (`assessments-workspace.tsx`)
-  - Removed the redundant summary counter and widened the **Semester** selector so the period label and **Active** badge do not clip on desktop.
+
+| Area | Before | After |
+| :--- | :--- | :--- |
+| **Progress card header** | Action button below header; narrow search | **"Remind N teachers"** inline with title; full-width search |
+| **Filter bar** | 5 wrapped/scrollable pills | Single-line underline tabs (no scrollbars) |
+| **Progress rows** | Dangling separator & uneven alignment | Clean typography, status dot + timestamp, segmented bar, right-aligned outline **"Remind"** button |
+| **Module section** | Asymmetric 5/7 grid | Balanced 6/6 bento layout |
+| **Assessments header** | Redundant summary counter + clipped badge | Removed counter; widened **Semester** selector so period + **"Active"** never clip |
+
+<details>
+<summary>Files changed (4)</summary>
+
+- `homeroom-filling-progress.tsx` — header CTA placement, full-width search, underline tab bar
+- `homeroom-filling-row.tsx` — row typography, status/timestamp layout, segmented bar, outline CTA
+- `principal-dashboard.tsx` — 6/6 bento layout for module section
+- `assessments-workspace.tsx` — removed summary counter, widened Semester selector
+
+</details>
 
 ## How to Verify
-- **Role / Route:** Principal → Dashboard & Assessments (`/dashboard`, `/assessments`)
+- **Role / Route:** Principal → `/dashboard/principal` and `/dashboard/principal/assessments`
 - **Check:**
-  - Filter tabs remain single-line without horizontal/vertical scrollbars on desktop and narrow widths.
-  - Semester selector displays the full period label and **Active** badge without truncation.
-  - Progress rows align cleanly with right-aligned **Remind** buttons.
+  - Filter tabs stay single-line without scrollbars on desktop and narrow widths.
+  - Semester selector displays the full period label and **"Active"** badge without truncation.
+  - Progress rows align cleanly with right-aligned **"Remind"** buttons.
 
 ## Checks
 - [x] `pnpm check` — typecheck, lint, and unit tests passed
@@ -32,33 +45,43 @@ Tightens the dashboard progress card and assessment header to remove filter clut
 
 ---
 
-## 2. Larger / Cross-Cutting PR (Backend + DB + Frontend)
+## 2. Larger / Cross-Cutting Net-New Feature (Backend + DB + Frontend)
 
 ```markdown
 ## Summary
-Adds approval workflow support for draft invoices so managers can review, approve, or reject submissions without leaving the queue.
+Adds an approval workflow for draft invoices so managers can review, approve, or reject submissions directly from the billing queue. Closes #142.
+
+> [!IMPORTANT]
+> Run `pnpm db:migrate` before testing — adds nullable approval columns to `Invoice` (`20260501_invoice_approval`).
 
 ## What Changed
-- **API & Schema** (`prisma/schema.prisma`, `routes/invoices.ts`, `services/invoice-approval.ts`)
+- **API & Schema**
   - Added `approvedAt`, `approvedById`, and `rejectionReason` fields on `Invoice`.
-  - Added `PATCH /invoices/:id/approve` and `PATCH /invoices/:id/reject` with manager-role guard and status transition validation.
-- **Frontend Queue** (`invoice-queue-table.tsx`, `invoice-approval-dialog.tsx`)
-  - Added inline **Approve** / **Reject** row actions with confirmation dialog, required rejection reason, and optimistic cache invalidation.
+  - Added `PATCH /invoices/:id/approve` and `PATCH /invoices/:id/reject` with manager-role guard and `PENDING`-only transition validation.
+- **Frontend Queue**
+  - Added inline **Approve** / **Reject** row actions with confirmation dialog, required rejection reason, and cache invalidation.
 
 ## Review Focus
-- `services/invoice-approval.ts`: verify only `PENDING` invoices can transition to `APPROVED` or `REJECTED` (concurrent update guard).
+- `services/invoice-approval.ts`: verify only `PENDING` invoices can transition (concurrent update guard).
 - `routes/invoices.ts`: confirm non-manager roles receive `403`.
 
-## Migrations & Rollout
-- Additive Prisma migration `20260501_invoice_approval` (nullable columns, safe to deploy before app rollout).
-- No new environment variables or feature flags.
+<details>
+<summary>Files changed (6)</summary>
+
+- `prisma/schema.prisma` & `prisma/migrations/20260501_invoice_approval/` — additive nullable approval columns
+- `routes/invoices.ts` — approve/reject endpoints + manager RBAC guard
+- `services/invoice-approval.ts` — status transition & audit logic
+- `invoice-queue-table.tsx` — inline row actions + query invalidation
+- `invoice-approval-dialog.tsx` — confirmation & rejection reason dialog
+
+</details>
 
 ## How to Verify
 - **Role / Route:** Manager (`manager_demo`) → **Billing › Invoices** (`/billing/invoices`)
 - **Check:**
   - Approving a `PENDING` invoice updates status to **Approved** and persists after reload.
-  - Rejecting requires a reason and displays it in the invoice detail drawer.
-  - Logging in as a regular member hides the actions and rejects direct API calls with `403`.
+  - Rejecting requires a reason and shows it in the invoice detail drawer.
+  - Regular member cannot see actions and receives `403` on direct API calls.
 
 ## Checks
 - [x] `pnpm --filter api test` — 42/42 passed (incl. RBAC & transition tests)
@@ -83,6 +106,6 @@ Include only when actual screenshots are provided:
 
 ## Common Anti-Patterns to Avoid
 - **Tailwind / diff dump:** `"Changed bg-muted to bg-card and added lg:w-auto lg:min-w-72"` → Describe the visual effect instead (*"Widened the selector so the Active badge no longer clips"*).
-- **Commit-by-commit log:** Repeating 6 WIP commits instead of grouping into 2–3 logical areas.
+- **Commit-by-commit log:** Repeating 6 WIP commits instead of summarizing logical areas.
 - **Empty boilerplate:** Leaving `## Screenshots\nN/A` or `## Breaking Changes\nNone`.
 - **Untruthful checks:** Checking `[x] Tested locally` when no tests or manual verification ran.

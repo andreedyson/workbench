@@ -2,15 +2,15 @@
 name: create-pr
 description: >-
   Create or reformat a pull request with a scannable, reviewer-first description
-  grounded strictly in the real branch diff: concise summary, grouped behavioral
-  changes without diff noise, verification steps, and truthful checks. Use when
-  asked to open a PR, create a pull request, draft a PR description, or rewrite
-  an existing PR body.
+  grounded strictly in the real branch diff: concise summary, Before/After table
+  or grouped behavioral changes without diff noise, collapsible file map,
+  verification steps, and truthful checks. Use when asked to open a PR, create a
+  pull request, draft a PR description, or rewrite an existing PR body.
 ---
 
 # Create PR
 
-Write pull requests that a reviewer can scan in under 30 seconds: **why it exists → what changed (behavior, not diff noise) → how to verify → what actually ran**.
+Write pull requests that a reviewer can scan in under 30 seconds: **why it exists → risk/scope callout → what changed (behavior, not diff noise) → how to verify → what actually ran**.
 
 ## 1. Inspect the real branch state
 1. Check `AGENTS.md` / `CLAUDE.md` and `.github/pull_request_template.md` (if present) for repo-specific PR or commit conventions.
@@ -18,33 +18,38 @@ Write pull requests that a reviewer can scan in under 30 seconds: **why it exist
    - `git status -sb` (stop and warn if uncommitted changes would be missed)
    - `git log --oneline <base>..HEAD`
    - `git diff --stat <base>..HEAD` (and targeted diffs for changed behavior)
-3. Check if an open PR already exists for the current branch (update it instead of creating a duplicate if the user asked to reformat/update).
+3. Check if an open PR already exists for the current branch (update it instead of creating a duplicate when asked to reformat/update).
 
 ## 2. Choose scope & language
-- **Language:** Always write the PR title and description in **English** (quote rendered UI labels in their original language only when needed so reviewers can find the exact button/heading).
-- **Standard PR (≤ 5 files, single concern):** `Summary`, `What Changed`, `How to Verify`, `Checks`.
-- **Larger / cross-cutting PR (> 5 files, DB/API + UI, or risky change):** Add `Review Focus` (gotchas, edge cases, order to read) and/or `Migrations & Rollout` (schema, env vars, seed, flags).
+- **Language:** Always write the PR title and description in **English** (quote rendered UI labels in their original language only when needed so reviewers can locate the exact button or heading).
+- **Standard PR (≤ 5 files, single concern):** `Summary`, optional GitHub Alert, `What Changed`, collapsible `Files changed`, `How to Verify`, `Checks`.
+- **Larger / cross-cutting PR (> 5 files, DB/API + UI, or risky change):** Add `Review Focus` (reading order, edge cases, gotchas) and/or `Migrations & Rollout` (schema, env vars, seed, flags).
 - **Omit empty sections.** Never leave `N/A`, `None`, or blank template headings.
 
 ## 3. Title & Description Rules
 - **Title:** Match the repo's commit convention (default: `<type>(<scope>): <imperative lowercase summary>`, ≤ 72 chars, no trailing period). Reflect the actual diff—never exaggerate scope.
-- **`## Summary`** — 1–2 sentences on the problem solved and user-facing outcome. Never open with a file list.
-- **`## What Changed`** — Group by feature or UI area (not by commit), with filenames in parentheses.
-  - Describe **behavioral and visual intent** (*"widened the Semester selector so the Active badge no longer clips"*).
-  - **Strip diff noise:** Do not list raw Tailwind class chains (`bg-success`, `lg:min-w-72`), internal helper names, or line counts—the reviewer already has the diff.
-- **`## Screenshots`** *(UI PRs only — omit if no images are available)* — Compact Before / After table. Only add a placeholder if the user explicitly asks for one.
+- **`## Summary`** — 1–2 sentences on the problem solved and user-facing outcome (plus `Closes #123` or spec link if applicable). Never open with a raw file list.
+- **High-signal callout (optional, right under Summary)** — Use a GitHub Alert when it saves reviewer time:
+  - `> [!NOTE]` for clear scope boundaries (e.g., UI-only refactor, no API/schema changes).
+  - `> [!IMPORTANT]` or `> [!WARNING]` for migrations, env vars, feature flags, or breaking changes.
+- **`## What Changed`** — Pick the cleanest format for the diff:
+  - **UI redesigns, refactors, or behavior changes:** Use a compact `| Area | Before | After |` table (3–6 rows) so reviewers scan the delta in seconds.
+  - **Net-new features (no "Before" state):** Group concise bullets by user-facing area or layer.
+  - **Strip diff noise:** Describe visual/behavioral intent—never dump raw Tailwind class chains (`bg-success`, `lg:min-w-72`), internal helper names, or line counts.
+- **Collapsible file map** — Add `<details><summary>Files changed (N)</summary>` with 1-line role notes per file (or grouped by layer for large PRs) so the main body stays uncluttered.
+- **`## Screenshots`** *(UI PRs only — omit if no images are provided)* — Compact `| Before | After |` image table.
 - **`## How to Verify`** — Give the reviewer a fast path:
-  - UI/feature PR: Role/account (username only, never passwords or `.env`) + route/menu path + 2–4 concrete observable checks.
-  - Backend/tooling/refactor PR: 1–2 lines on how to observe the behavior (endpoint, command, or test).
+  - UI/feature PR: Role/account (username only, never passwords or `.env`) + exact route/menu path + 2–4 concrete observable checks.
+  - Backend/tooling PR: 1–2 lines on how to observe the effect (endpoint, command, or test).
 - **`## Checks`** — Checkbox list:
-  - `[x]` **Only** commands actually executed and verified (include exact command and concise result).
+  - `[x]` **Only** commands actually executed and verified (exact command + concise pass/fail scope).
   - `[ ]` Remaining manual checks for the reviewer (e.g., browser Light/Dark or mobile check).
 
-See [references/templates.md](references/templates.md) for ready-to-use Standard, Large/Full-Stack, and UI Before/After examples.
+See [references/templates.md](references/templates.md) for ready-to-use Before/After, Large/Full-Stack, and Screenshot examples.
 
 ## 4. Open or update the PR
 1. Push the branch if not yet pushed (`git push -u origin HEAD`). Never force-push unless explicitly requested.
-2. Create or update the PR using the active PR tool or `gh pr create` / `gh pr edit` with a heredoc body (never inline unescaped newlines).
+2. Create or update the PR using the active PR tool or `gh pr create` / `gh pr edit` with a heredoc body.
 3. Link the PR if the environment requires PR linking, and return the PR URL + title.
 
 ## 5. Do not
