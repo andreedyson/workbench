@@ -18,6 +18,7 @@
     "skills/ui/layout-lab",
     "skills/ui/design-memory",
     "skills/ui/design-system",
+    "skills/ui/ui-library",
     "skills/workflow/bind-api",
     "skills/workflow/flow-check",
     "skills/workflow/guard-check",

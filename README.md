@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 19 skills globally
+# Install all 20 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (19 Skills)
+## Skill Catalog (20 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -54,6 +54,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`layout-lab`](skills/ui/layout-lab/SKILL.md) | Generates 3–4 structurally distinct, interactive HTML mockups (Light/Dark + `360px` mobile toggle) before touching app code |
 | [`design-memory`](skills/ui/design-memory/SKILL.md) | Records accepted UI decisions as durable, scoped rules inside the repo's `DESIGN.md` |
 | [`design-system`](skills/ui/design-system/SKILL.md) | Bootstraps and standardizes a repo's `DESIGN.md` and Tailwind v4 semantic light/dark surface ladder |
+| [`ui-library`](skills/ui/ui-library/SKILL.md) | Dev-only visual component showcase paired with agent-readable `CATALOG.md` and `REJECTED.md` to stop repeated rejected redesigns |
 
 ### Workflow, QA & Release (`skills/workflow/`)
 
