@@ -28,6 +28,7 @@
     "skills/workflow/create-pr",
     "skills/workflow/land-pr",
     "skills/workflow/plain-feedback",
-    "skills/workflow/handoff"
+    "skills/workflow/handoff",
+    "skills/workflow/verdict"
   ]
 }
