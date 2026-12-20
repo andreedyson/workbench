@@ -1,14 +1,11 @@
 ---
 name: design-memory
-description: >-
-  Record accepted UI decisions as concise, scoped project design guidance so
-  future sessions reuse them automatically. Use when asked to remember a style,
-  save a UI pattern, make a layout choice the standard, or record accepted
-  design decisions after visual work settles. Records decisions only; does not
-  redesign code or treat unapproved agent output as a preference.
+description: "Remember this UI decision, save a design rule"
 ---
 
 # Design Memory
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Save the smallest durable rule that prevents the user from repeating an accepted UI decision. Work directly without spawning delegates or running a browser tour.
 

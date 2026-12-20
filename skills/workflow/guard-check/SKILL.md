@@ -1,14 +1,11 @@
 ---
 name: guard-check
-description: >-
-  Verify a feature's authorization boundaries across roles, organizational
-  units, record ownership, temporary grants, and feature flags. Use when
-  checking who can view or mutate a feature, cross-tenant or cross-unit access,
-  or RBAC after permission changes. Focused access check, not a full security
-  audit.
+description: "Check permissions, role access, ownership, cek hak akses"
 ---
 
 # Guard Check
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Confirm that authorized actors succeed and unauthorized actors cannot read protected data or cause side effects. Standalone checks are **report-only**; only edit when fixes are already authorized.
 

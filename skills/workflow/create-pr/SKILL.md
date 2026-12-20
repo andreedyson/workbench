@@ -1,14 +1,11 @@
 ---
 name: create-pr
-description: >-
-  Create or reformat a pull request with a scannable, reviewer-first description
-  grounded strictly in the real branch diff: concise summary, Before/After table
-  or grouped behavioral changes without diff noise, collapsible file map,
-  verification steps, and truthful checks. Use when asked to open a PR, create a
-  pull request, draft a PR description, or rewrite an existing PR body.
+description: "Open a PR, rewrite PR description, buat PR"
 ---
 
 # Create PR
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Write pull requests that a reviewer can scan in under 30 seconds: **why it exists → risk/scope callout → what changed (behavior, not diff noise) → how to verify → what actually ran**.
 

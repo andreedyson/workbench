@@ -1,14 +1,11 @@
 ---
 name: preflight
-description: >-
-  Inspect a release delta for deployment prerequisites and production readiness:
-  builds, dependencies, database migrations, environment variables, external
-  services, background jobs, and feature flags. Use before deploying or when
-  checking whether pulling changes requires setup, migrations, or restarts.
-  Report-only; does not deploy.
+description: "Check deployment prerequisites, environment variables and migrations before release"
 ---
 
 # Preflight
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Turn the real release delta into an honest readiness verdict and an ordered deployment procedure. **Report-only by default**—this check never authorizes deploying, migrating production, restarting services, or toggling production flags.
 

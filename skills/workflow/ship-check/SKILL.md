@@ -1,14 +1,11 @@
 ---
 name: ship-check
-description: >-
-  Pre-ship feature audit and readiness check with two focused modes: (1)
-  User-Lens Audit — walk through a dev-flagged or unreleased feature as a real
-  user to catch bugs, UX friction, and UI polish gaps in plain language; (2)
-  Spec Matrix — reconcile agreed requirements against implementation and test
-  evidence for UAT readiness. Report-only by default.
+description: "Audit feature readiness, UX friction, spec coverage, UAT"
 ---
 
 # Ship Check
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Answer two pre-ship questions honestly without fluff: **"What breaks or frustrates a real user?"** and **"What agreed requirements are actually done and verified?"**
 

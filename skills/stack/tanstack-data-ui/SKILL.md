@@ -1,14 +1,11 @@
 ---
 name: tanstack-data-ui
-description: >-
-  Opinionated patterns for data-heavy React UI built with TanStack Query,
-  TanStack Table, React Hook Form, and Zod: hierarchical query key factories,
-  mutation invalidation, server-side pagination/sorting/filtering tables,
-  validated forms, and complete loading/empty/error states. Use when building
-  dashboards, CRUD pages, data tables, filter toolbars, or forms.
+description: "TanStack Query, TanStack Table, React Hook Form with Zod"
 ---
 
 # TanStack Data UI
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Build crisp, bug-free data screens using **TanStack Query + TanStack Table + React Hook Form + Zod** where caches stay fresh, tables stay scannable, and forms give immediate, honest feedback.
 

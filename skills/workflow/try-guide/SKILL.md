@@ -1,14 +1,11 @@
 ---
 name: try-guide
-description: >-
-  Write a scannable manual test guide for trying a change in the running app:
-  which account to log in with, exact sidebar/menu path to click, URL to open,
-  actions to take, and expected visible results. Use after shipping a visible
-  change or when asked how to test a feature, which account to use, or what to
-  check.
+description: "How do I test this? Manual test steps, cara coba"
 ---
 
 # Try Guide
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Give the user a route through the running app they can follow in seconds without reading code: **log in → click → do → verify**.
 

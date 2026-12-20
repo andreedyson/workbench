@@ -1,14 +1,11 @@
 ---
 name: nextjs-app
-description: >-
-  Opinionated patterns for Next.js App Router applications with React,
-  TypeScript, and Tailwind CSS v4: Server vs Client Component boundaries,
-  feature-sliced folders, route groups, loading/error boundaries, zero fetch
-  waterfalls, theme parity, and env var hygiene. Use when building or
-  refactoring Next.js pages, layouts, routes, or frontend architecture.
+description: "Next.js App Router, server components, Next.js pages and layouts"
 ---
 
 # Next.js App
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Build fast, maintainable Next.js App Router frontends with clean Server/Client boundaries, zero request waterfalls, and crisp Tailwind v4 styling.
 

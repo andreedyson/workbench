@@ -1,14 +1,11 @@
 ---
 name: monorepo-turbo
-description: >-
-  Opinionated patterns for pnpm workspaces and Turborepo TypeScript monorepos:
-  apps/* and packages/* boundaries, shared Zod/DTO contracts in
-  packages/types, strict workspace dependencies, turbo.json task graphs, and
-  env hygiene. Use when structuring workspaces, sharing types across apps,
-  debugging Turbo caching/builds, or adding packages.
+description: "Turborepo pipelines, pnpm workspaces, shared package boundaries"
 ---
 
 # Monorepo + Turborepo
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Keep `pnpm` + Turborepo monorepos fast, cleanly layered, and free of circular dependencies, stale builds, or leaked environment variables.
 

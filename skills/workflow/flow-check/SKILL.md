@@ -1,14 +1,11 @@
 ---
 name: flow-check
-description: >-
-  Verify a complete user journey end-to-end and catch broken handoffs between
-  screens, roles, API calls, persisted state, and refreshed UI. Use when
-  testing a full workflow, checking whether a feature works end-to-end, or
-  verifying mutations and role handoffs after implementation. Focuses on
-  runtime behavior and integration, not visual design or general code review.
+description: "Test an end-to-end user journey, verify saved state, cek alur"
 ---
 
 # Flow Check
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Verify that a real user can reach the intended outcome end-to-end—not just that individual components compile. Work in the current thread without spawning extra review agents by default.
 

@@ -1,15 +1,11 @@
 ---
 name: refine-ui
-description: >-
-  High-craft UI design and redesign skill combining studio-level art direction,
-  a strict anti-slop ban list, and production SaaS/dashboard component patterns.
-  Use when designing new screens, redesigning pages, cards, tables, dialogs,
-  sheets, filters, tabs, headers, or landing sections, or when UI feels flat,
-  generic, cluttered, nested (card-in-card), blended into the background,
-  wrapped awkwardly, or AI-generated. Project DESIGN.md rules take precedence.
+description: "Design a screen, redesign a page, polish UI, rapikan tampilan"
 ---
 
 # Refine UI
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Approach every screen like a lead product designer whose work never looks templated or AI-generated. The target is **clear hierarchy, unmistakable craft, interesting without being overwhelming, responsive down to 360px, and cohesive with the product.**
 

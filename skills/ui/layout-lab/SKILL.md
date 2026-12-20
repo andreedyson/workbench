@@ -1,14 +1,11 @@
 ---
 name: layout-lab
-description: >-
-  Generate 3 to 4 genuinely distinct, interactive HTML layout mockups with Light
-  and Dark mode and mobile 360px toggles before editing app code so the user can
-  compare UI directions visually and pick one. Use when asked for UI iterations,
-  HTML mockups, redesign options, visual directions, or before major layout
-  changes.
+description: "Compare layout options, interactive mockups, alternatif layout"
 ---
 
 # Layout Lab
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Build 3–4 structurally distinct, interactive HTML directions in one shot so the user can inspect real layouts, theme parity, and mobile behavior before touching application code. Reply in the user's language.
 

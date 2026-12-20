@@ -1,14 +1,11 @@
 ---
 name: design-system
-description: >-
-  Bootstrap, audit, or standardize a repository's DESIGN.md and Tailwind v4
-  semantic theme tokens (surface ladder, light/dark parity, typography, status
-  tints, and component invariants). Use when starting a new frontend app, fixing
-  inconsistent colors/surfaces across pages, migrating to semantic tokens, or
-  when a repo lacks a DESIGN.md.
+description: "Set up or audit DESIGN.md, Tailwind theme tokens, dark mode palette"
 ---
 
 # Design System
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Establish a clean, minimal design foundation (`DESIGN.md` + semantic CSS tokens) so every screen built in the repo shares one visual language without ad-hoc hex colors or surface drift.
 

@@ -1,18 +1,11 @@
 ---
 name: ui-library
-description: >-
-  Maintain a dev-only visual UI component showcase (like a mini shadcn/ui
-  gallery) paired with an agent-readable CATALOG.md and REJECTED.md log. Keeps
-  DESIGN.md lean, lets humans inspect approved patterns live in dev, and stops
-  agents from repeating previously rejected redesigns. Trigger automatically
-  whenever the user builds or redesigns any UI, mentions "ui library",
-  "component library", "design system page", "katalog komponen", "referensi
-  komponen", "lock komponen", "simpan pola UI", "jangan pakai desain ini
-  lagi", "catat desain ditolak", "rejected UI", "cek komponen yang ada", or
-  asks to see/add/update approved components.
+description: "Component gallery, UI catalog, track approved or rejected components"
 ---
 
 # UI Library
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Pair a **dev-only visual showcase** (for humans) with a **compact catalog + rejected-pattern log** (for AI agents). This keeps `DESIGN.md` focused on tokens and principles while giving agents copyable, approved code examples and hard guardrails against repeating rejected UI.
 

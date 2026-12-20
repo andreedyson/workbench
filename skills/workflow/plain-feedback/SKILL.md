@@ -1,14 +1,11 @@
 ---
 name: plain-feedback
-description: >-
-  Keep feature-development feedback short, plain-spoken, and easy to scan in
-  15 seconds. Applies to feature planning and tradeoffs, code or UI review
-  feedback, and post-implementation summaries. Matches the user's language
-  (Indonesian or English) and translates technical details into concrete user
-  or product impact.
+description: "Explain tradeoffs, summarize changes, give plain review feedback"
 ---
 
 # Plain Feedback
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Explain things like a sharp teammate talking to a busy builder — not a spec dump or lecture.
 

@@ -1,14 +1,11 @@
 ---
 name: handoff
-description: >-
-  Summarize a long thread's latest state and generate a ready-to-paste prompt
-  for continuing the work cleanly in a brand-new thread. Use when invoked via
-  /handoff, returning to an older thread, wrapping up for the day, or when a
-  conversation gets long and you want to delegate the next step to a fresh
-  thread without losing context.
+description: "Summarize for a new thread, continuation prompt, lanjut di chat baru"
 ---
 
 # Handoff
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Turn a long or paused thread into two things: a **5-second refresher** for the human, and a **single copy-paste prompt** that brings a brand-new thread up to speed immediately without context bloat.
 

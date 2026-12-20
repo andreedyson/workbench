@@ -1,14 +1,11 @@
 ---
 name: hono-api
-description: >-
-  Opinionated patterns for building modular Hono APIs in TypeScript with
-  @hono/node-server, @hono/zod-validator, Zod schemas, centralized error
-  handling (AppError, HTTPException, Zod, Prisma), auth/RBAC middleware, and
-  structured responses. Use when creating or refactoring Hono routes,
-  middlewares, services, or API error handling.
+description: "Build Hono routes, middleware, Zod request validation in Hono"
 ---
 
 # Hono API
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Build predictable, strictly validated, modular Hono backends where routes stay thin, errors map cleanly to actionable HTTP responses, and authorization is never an afterthought.
 

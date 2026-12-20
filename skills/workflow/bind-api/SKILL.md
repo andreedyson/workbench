@@ -1,15 +1,11 @@
 ---
 name: bind-api
-description: >-
-  Wire a backend endpoint, route handler, or sample JSON response into typed
-  frontend API clients, query/mutation hooks, and complete UI with loading
-  skeletons, empty/error states, confirmation dialogs, toasts, and cache
-  invalidation. Use when integrating new or updated backend endpoints, syncing
-  frontend types with API changes, or assessing whether a UI feature needs
-  backend changes.
+description: "Connect UI to API, wire endpoint to hooks, sambungkan API"
 ---
 
 # Bind API
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Turn a pasted endpoint (`METHOD /path`), backend route/controller, or sample JSON payload into working, strictly typed frontend integration with complete states on the first pass.
 

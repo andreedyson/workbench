@@ -1,14 +1,11 @@
 ---
 name: prisma-pg
-description: >-
-  Opinionated patterns for Prisma with PostgreSQL using prisma.config.ts and
-  @prisma/adapter-pg: schema modeling, safe additive migrations, localhost-only
-  reset guards, N+1 prevention, explicit select/DTO boundaries, and
-  transactions. Use when editing prisma/schema.prisma, writing migrations,
-  optimizing Prisma queries, or configuring database clients.
+description: "Prisma schema, PostgreSQL queries, Prisma migrations"
 ---
 
 # Prisma + PostgreSQL
+
+First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Keep PostgreSQL schemas clean, migrations safe for production rollouts, and Prisma queries fast, scoped, and leak-free.
 
