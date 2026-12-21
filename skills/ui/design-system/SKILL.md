@@ -30,7 +30,7 @@ Prevent flat, border-only UI by defining clear surface separation in both Light 
 - Never scatter raw Tailwind palette classes (`bg-blue-600`, `text-slate-500`) across feature code when a semantic token (`bg-primary`, `text-muted-foreground`) exists.
 
 ## 4. Author a compact `DESIGN.md`
-Keep `DESIGN.md` concise and actionable (use `templates/DESIGN.md` as a starting blueprint):
+Keep `DESIGN.md` concise and actionable, with these sections:
 1. **Visual direction:** product job, audience, tone, and focal-point rule.
 2. **Surface & color tokens:** table mapping semantic tokens to roles.
 3. **Typography & copy:** font roles, heading case, `tabular-nums`, active-voice CTA rule.

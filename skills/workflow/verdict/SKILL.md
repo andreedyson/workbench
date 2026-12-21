@@ -24,7 +24,7 @@ Give the user a concise, blunt, evidence-based scored second opinion on settled 
 ## 2. Authorization, composition & token discipline
 - When paired with implementation skills (such as `bind-api` or `refine-ui`), let implementation settle first; `verdict` supplies the single review phase (no duplicate reviewer).
 - Standalone `"verdict this"` is **report-only**; `"make sure verdict agrees this is great"` (or similar approval) authorizes ordinary scoped fixes. Reviewers never edit files.
-- Keep handoffs compact (~500 words + focused paths/diff instructions, no full-file dumps); reviewers reply bluntly in ≤ 300 words (`score/10` + inline sub-scores and any triggered cap, 1-line rationale, biggest remaining gap, limits, actionable findings). If a Code finding repeats a repo rule or invariant, flag it for `make-it-a-rule`.
+- Keep handoffs compact (~500 words + focused paths/diff instructions, no full-file dumps); reviewers reply bluntly with only these items (`score/10` + inline sub-scores and any triggered cap, 1-line rationale, biggest remaining gap, limits, actionable findings). If a Code finding repeats a repo rule or invariant, flag it for `make-it-a-rule`.
 - Capture rendered UI evidence **once** and share across UI reviewers (no duplicate browser tours).
 
 ## 3. Evidence & rendered UI rule
