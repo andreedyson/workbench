@@ -10,8 +10,9 @@ First, read applicable project `AGENTS.md` files if present. Follow their workfl
 Handle safe Git synchronization and PR landing without ever discarding uncommitted work or deleting unmerged branches.
 
 ## Choose mode
-- **Sync-only mode** (*"pull main"*, *"sync with main"*, *"bring branch up to date"*) → run **Section A** only. Never switch branches, commit, or push.
+- **Sync-only mode** (*"pull main"*, *"sync with main"*) → run **Section A** only. Never switch branches, commit, or push.
 - **Merge & cleanup mode** (*"merge PR"*, *"land this PR"*, *"merge to main and clean up"*) → run **Section B**.
+- **Update feature branch mode** (*"update branch with latest main"*, *"rebase on main"*, *"bring worktree up to date"*) → run **Section C**. Never auto-stash or force-push.
 
 ---
 
@@ -47,3 +48,25 @@ Handle safe Git synchronization and PR landing without ever discarding uncommitt
    - Merged PR URL + new default-branch SHA.
    - Auto-deploy workflow status/link if merging triggered CI/CD.
    - Compact table of **Deleted** vs **Kept** branches/worktrees (with reasons kept).
+
+---
+
+## Section C: Update feature branch with latest default branch (worktree-safe)
+1. **Pre-checks:**
+   - Inspect current branch, working tree, and remotes. **Stop** if outside a Git repo, HEAD is detached, a merge/rebase is in progress, or there are uncommitted/untracked changes. Never stash, reset, or discard work automatically.
+   - Use the requested remote, otherwise `origin` (or the sole remote). Detect the default branch via `git ls-remote --symref <remote> HEAD`. Ask if ambiguous.
+   - If currently on the default branch (`main` / `master`), use **Section A** instead.
+2. **Fetch latest:**
+   - Run `git fetch <remote> <default-branch>`.
+   - If the branch already contains `<remote>/<default-branch>`, report up to date and stop.
+3. **Update strategy:**
+   - Follow `AGENTS.md` or explicit user preference if given.
+   - Otherwise: use `git rebase <remote>/<default-branch>` for unpushed local branches, or `git merge --no-edit <remote>/<default-branch>` if the branch is already pushed (avoids rewriting shared history or force-pushing).
+   - Never run `git push --force` unless explicitly asked.
+4. **On conflict:**
+   - Do **not** auto-abort or drop changes. Hand off to `resolving-merge-conflicts` (resolve using primary sources, preserve both intents, then finish the merge/rebase).
+5. **Verify after syncing:**
+   - Run the project's relevant checks (typically typecheck, affected tests, and lint/format) to catch logic breaks where Git merged cleanly (e.g., a renamed field on `main` breaking code in this worktree).
+6. **Report:**
+   - Current branch, strategy used (`rebase` or `merge`), `<remote>/<default-branch>` SHA synced onto, conflicts resolved (if any), and exact check results.
+   - Note if the branch is ready to push (do not push unless asked).
