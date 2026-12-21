@@ -32,7 +32,7 @@ For mutation journeys:
 
 ## 4. Findings & scoped fixes
 - Standalone invocations are **report-only**.
-- When asked to check and fix, apply minimal scoped fixes and rerun only the failed step plus directly affected nearby behavior. Stop after one fix-and-recheck cycle and report remaining gaps.
+- When asked to check and fix, **reproduce the failing check or step first as a baseline**, apply the minimal scoped fix, and rerun that exact same step plus directly affected nearby behavior to prove it turned green. Stop after one fix-and-recheck cycle and report remaining gaps.
 - Report concrete breaks with: step, expected outcome, observed outcome, user impact, and file/evidence location. Distinguish reproduced runtime failures from source-based concerns.
 
 ## 5. Output (aim for ≤ 200 words)

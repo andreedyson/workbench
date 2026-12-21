@@ -39,7 +39,8 @@ check_skill() {
   local lines
   lines="$(wc -l < "$skill_md" | tr -d ' ')"
   if (( lines > MAX_LINES )); then
-    echo "WARN: $skill_name/SKILL.md is $lines lines (budget: <= $MAX_LINES)"
+    echo "FAIL: $skill_name/SKILL.md is $lines lines (budget: <= $MAX_LINES)"
+    ERRORS=$((ERRORS + 1))
   fi
 
   # 3. Check relative reference links exist

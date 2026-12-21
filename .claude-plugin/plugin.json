@@ -29,6 +29,8 @@
     "skills/workflow/land-pr",
     "skills/workflow/plain-feedback",
     "skills/workflow/handoff",
-    "skills/workflow/verdict"
+    "skills/workflow/verdict",
+    "skills/workflow/make-it-a-rule",
+    "skills/workflow/trace-change"
   ]
 }

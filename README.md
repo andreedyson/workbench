@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 21 skills globally
+# Install all 23 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (21 Skills)
+## Skill Catalog (23 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -71,6 +71,8 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`plain-feedback`](skills/workflow/plain-feedback/SKILL.md) | Short, plain-spoken feature feedback (~15-second scan) for planning, tradeoffs, reviews, and post-implementation summaries |
 | [`handoff`](skills/workflow/handoff/SKILL.md) | Summarizes a long or paused thread and generates a single copy-paste prompt to continue cleanly in a new thread |
 | [`verdict`](skills/workflow/verdict/SKILL.md) | Blunt, evidence-based `1–10` scored review across Code, UI UX/flow, and UI Visual/craft lanes with `5 × (0–2)` UI sub-scores, hard score caps, and a 2-round ceiling |
+| [`make-it-a-rule`](skills/workflow/make-it-a-rule/SKILL.md) | Converts repeated bugs or `AGENTS.md` rules into lint rules, types, or ratchet baseline tests with exact replacement messages |
+| [`trace-change`](skills/workflow/trace-change/SKILL.md) | Traces how code runs, why it is shaped that way (`git log`/decisions), and what a change could break beyond the diff before editing |
 
 ---
 
@@ -93,7 +95,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ## Included Templates & Principles
 
-- **[`principles/core.md`](principles/core.md)** — Six shared engineering & UI invariants referenced across skills.
+- **[`principles/core.md`](principles/core.md)** — Seven shared engineering & UI invariants referenced across skills.
 - **[`templates/DESIGN.md`](templates/DESIGN.md)** — Drop-in project `DESIGN.md` starter.
 - **[`templates/tailwind-v4-tokens.css`](templates/tailwind-v4-tokens.css)** — Ready-to-use Tailwind v4 `@theme inline` OKLCH Light/Dark surface ladder + soft semantic status tokens.
 
