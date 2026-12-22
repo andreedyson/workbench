@@ -11,7 +11,7 @@ Designed to drop cleanly into any team's repository across **Claude Code**, **Co
 Install the full kit or cherry-pick individual skills using the [Agent Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Install all 23 skills globally
+# Install all 24 skills globally
 npx skills add andreedyson/workbench -g
 
 # Or install only what you need
@@ -34,7 +34,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 
 ---
 
-## Skill Catalog (23 Skills)
+## Skill Catalog (24 Skills)
 
 ### Tech Stack (`skills/stack/`)
 
@@ -73,6 +73,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | [`verdict`](skills/workflow/verdict/SKILL.md) | Blunt, evidence-based `1–10` scored review across Code, UI UX/flow, and UI Visual/craft lanes with `5 × (0–2)` UI sub-scores, hard score caps, and a 2-round ceiling |
 | [`make-it-a-rule`](skills/workflow/make-it-a-rule/SKILL.md) | Converts repeated bugs or `AGENTS.md` rules into lint rules, types, or ratchet baseline tests with exact replacement messages |
 | [`trace-change`](skills/workflow/trace-change/SKILL.md) | Traces how code runs, why it is shaped that way (`git log`/decisions), and what a change could break beyond the diff before editing |
+| [`triage`](skills/workflow/triage/SKILL.md) | Turns raw bug reports, screenshots, or chat messages into a structured summary, bucketed diagnosis, grounded plan, and plain-language reply draft |
 
 ---
 
@@ -90,6 +91,7 @@ No repo paths, custom roles, or personal preferences are baked into public skill
 | Land an approved PR cleanly | *"Merge this PR to main, pull latest, and clean up merged branches"* | `land-pr` |
 | Continue a long thread fresh | *"Wrap up this thread and give me a copy-paste prompt for a new thread"* | `handoff` |
 | Score a UI/code change bluntly | *"Run verdict on this dashboard PR and score the UI out of 10"* | `verdict` |
+| Triage a raw report or screenshot | *"Triage this user screenshot and message into a plan and reply draft"* | `triage` |
 
 ---
 

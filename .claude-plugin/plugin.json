@@ -31,6 +31,7 @@
     "skills/workflow/handoff",
     "skills/workflow/verdict",
     "skills/workflow/make-it-a-rule",
-    "skills/workflow/trace-change"
+    "skills/workflow/trace-change",
+    "skills/workflow/triage"
   ]
 }
