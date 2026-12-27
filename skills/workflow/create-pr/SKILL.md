@@ -15,6 +15,7 @@ Write pull requests that a reviewer can scan in under 30 seconds: **why it exist
    - `git status -sb` (stop and warn if uncommitted changes would be missed)
    - `git log --oneline <base>..HEAD`
    - `git diff --stat <base>..HEAD` (and targeted diffs for changed behavior)
+   - If the repo maintains a route/role feature map (e.g. `docs/feature-map/`) and routes, tabs, query params, or role access changed, verify the matching map file was updated in the same PR.
 3. Check if an open PR already exists for the current branch (update it instead of creating a duplicate when asked to reformat/update).
 
 ## 2. Choose scope & language

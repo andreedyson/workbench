@@ -43,10 +43,14 @@ Handle safe Git synchronization and PR landing without ever discarding uncommitt
 4. **Safe cleanup:**
    - **Worktrees:** remove only secondary worktrees that have zero uncommitted changes and zero unmerged commits. Report any dirty/unmerged worktree as kept.
    - **Local branches:** delete merged branches strictly with `git branch -d` (never `-D` unless explicitly authorized). Always protect long-lived branches and unmerged work.
-5. **Report:**
+5. **Post-deploy live verification:**
+   - If merging triggers a deploy workflow, wait for the workflow to finish (or link the run if it times out).
+   - Look for a repo smoke-check script (e.g. `ops/smoke-check.*`, `scripts/smoke*`) or documented health endpoint (`/health/ready`, `/healthz`) and configured production URLs.
+   - When the live URL is known and reachable without inventing credentials, run the read-only health/smoke check against the deployed service after rollout completes. Report `Live-verified` (exact URL + HTTP status) or `Unverified` (exact blocker—never leave a blind "please check production" when a health probe is runnable).
+6. **Report:**
    - State whether the title, description, both, or neither needed updating.
    - Merged PR URL + new default-branch SHA.
-   - Auto-deploy workflow status/link if merging triggered CI/CD.
+   - Auto-deploy workflow status/link and live health/smoke-check result (`Live-verified` vs `Unverified` with reason).
    - Compact table of **Deleted** vs **Kept** branches/worktrees (with reasons kept).
 
 ---
