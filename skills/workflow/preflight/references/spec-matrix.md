@@ -1,6 +1,6 @@
 # Spec-Matrix Mode (UAT & Completeness Readiness)
 
-Reconcile agreed requirements against actual code and verification evidence—including requirements **absent** from the current diff. *(Deployment prerequisites belong to `preflight`, not here.)*
+Reconcile agreed requirements against actual code and verification evidence—including requirements **absent** from the current diff. *(Deployment prerequisites stay in the main release-delta pass.)*
 
 ## Establish the agreement
 - Collect agreed requirements from user decisions, PRD/specs, ADRs, and project checklists.

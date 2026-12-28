@@ -37,3 +37,12 @@ Write your summary in the user's language, and the draft reply in **the reporter
 - **Verdict:** bucket + confidence (`confirmed` / `plausible` / `unverified`) + 1–2 line root cause or suspicion (`file:line` if checked)
 - **Proposed next step:** either a short 3–5 bullet plan (with files & checks), a ready-to-paste prompt for a fresh thread, or *"no code change needed"*
 - **Reply draft:** 1–3 sentences ready to send back to the reporter (either explaining the issue/workaround or asking the 1–2 missing questions)
+
+## 5. Optional: Log to Notion (only when asked & connected)
+Stay read-only by default. Only when the user asks to log the finding (or confirms after you offer):
+- **If no Notion tool/MCP is connected, skip silently** (or mention in one line that Notion isn't connected). Never fail triage because of missing Notion access.
+- Skip **`Not a bug`** items unless the user explicitly wants them recorded.
+- Discover the workspace's active tasks database and current sprint/cycle dynamically — do not assume hardcoded IDs or schema names.
+- **Check for duplicates first** by searching open/recent tasks with a similar normalized title before creating anything. If a match already exists, link it instead of creating a new row.
+- Create one task using the workspace's existing fields/templates (e.g., `Bug` → fix, `UX friction` / `Redesign needed` → refine/improvement, `Needs decision` → backlog/chore), set to an open status (`Backlog` / `To Do`), with the summary, `file:line` references, and missing info in the page body.
+- When a commit closes it later, leave linking/updating the existing task to the user or their end-of-day logger rather than duplicating it.

@@ -33,17 +33,25 @@ HARNESS_DIRS=(
 
 LEGACY_REPLACED=(
   access-check
+  astra-ui
   claude-advisor
+  claudex
   council
-  dispatch
+  design-memory
   feature-audit
   feature-readiness
+  gemini
+  log-task
+  mobile-dispatch
   no-slop-redesign
   notion-backlog
   pull
   release-check
+  ship-check
   ship-pr
+  sprint-pick
   test-drive
+  ui-library
   ui-options
   wire-endpoint
 )

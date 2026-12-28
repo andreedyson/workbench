@@ -1,6 +1,6 @@
 ---
 name: preflight
-description: "Check deployment prerequisites, environment variables and migrations before release"
+description: "Check release prerequisites, migrations, env vars, and spec/UAT readiness before shipping"
 ---
 
 # Preflight
@@ -8,6 +8,10 @@ description: "Check deployment prerequisites, environment variables and migratio
 First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
 Turn the real release delta into an honest readiness verdict and an ordered deployment procedure. **Report-only by default**—this check never authorizes deploying, migrating production, restarting services, or toggling production flags.
+
+## Choose mode (or run both when asked)
+- **Deploy prerequisites (default):** Inspect builds, migrations, env vars, workers, flags, and rollout steps below.
+- **Spec / UAT coverage** (*"is this feature complete?"*, *"ready for UAT?"*, *"reconcile against PRD/spec"*): follow [references/spec-matrix.md](references/spec-matrix.md) to verify requirement coverage alongside or instead of deploy prerequisites. *(For live UX/bug walkthroughs, use `flow-check` + `verdict`.)*
 
 ## 1. Establish the exact release delta
 - Read deployment docs, workspace manifests, build scripts, lockfile diffs, migration files, env validation, process definitions, and feature-flag configs.

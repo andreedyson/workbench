@@ -1,44 +1,58 @@
 ---
 name: design-system
-description: "Set up or audit DESIGN.md, Tailwind theme tokens, dark mode palette"
+description: "Set up or audit DESIGN.md, Tailwind theme tokens, component gallery/catalog, rejected patterns, and visual benchmarks"
 ---
 
 # Design System
 
 First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
-Establish a clean, minimal design foundation (`DESIGN.md` + semantic CSS tokens) so every screen built in the repo shares one visual language without ad-hoc hex colors or surface drift.
+Own the repository's entire visual contract in one place: **semantic tokens + `DESIGN.md`**, **dev-only component gallery + `CATALOG.md`**, **rejected-pattern log (`REJECTED.md`)**, and **visual benchmark screenshots (`docs/design/benchmarks/`)**.
 
-## 1. Audit what already exists
-Before creating or editing tokens:
-1. Inspect `DESIGN.md` / `DESIGN_SYSTEM.md`, `globals.css` (or theme CSS), `components.json` (if shadcn/ui), and `components/ui/`.
-2. Check how the app switches themes (`next-themes`, `.dark` class, CSS custom properties) and identify the real brand primary color and font families already in use.
-3. Preserve existing working tokens and brand identity unless the user explicitly asks for a rebrand.
+## Modes
 
-## 2. Enforce the semantic surface ladder
-Prevent flat, border-only UI by defining clear surface separation in both Light and Dark mode (using Tailwind v4 `@theme inline` + CSS variables):
+1. **Foundation (`init` / `audit`)** — Audit or establish Tailwind semantic Light/Dark tokens and a lean `DESIGN.md`.
+2. **Gallery (`gallery`)** — Scaffold or update the dev-only visual showcase, `_examples/`, and `CATALOG.md`.
+3. **Record (`lock` / `reject` / `remember`)** — Lock an approved primitive into `CATALOG.md`, log an explicitly rejected pattern into `REJECTED.md`, or record a scoped user rule in `DESIGN.md`.
+4. **Benchmarks (`benchmark`)** — Capture or register golden reference screenshots (`docs/design/benchmarks/`) so redesigns and `verdict climb` calibrate against real craft rather than grading in a vacuum.
+5. **Consult (before UI work)** — Read `DESIGN.md`, `CATALOG.md`, `REJECTED.md`, and relevant benchmark PNGs before proposing layouts or editing UI.
+
+## 1. Semantic Surface & Token Foundation
+
+Before editing tokens, inspect existing `DESIGN.md` / `DESIGN_SYSTEM.md`, `globals.css`, `components.json`, and `components/ui/`. Preserve the real brand hue and font stack unless asked to rebrand.
+
+Enforce clear surface separation in both Light and Dark mode (Tailwind v4 `@theme inline` + CSS variables):
 - `--background`: page canvas
-- `--card`: elevated primary container (visibly distinct from `--background` by fill, not border alone)
+- `--card`: elevated primary surface (steps off `--background` by fill, not border alone)
 - `--surface-subtle`: quiet inset, table headers, hover rows, and secondary strips
 - `--input-background`: inputs, search fields, and filter triggers
 - `--popover`: menus, comboboxes, tooltips
-- `--border` / `--input` / `--ring`: subtle hairline separators and clear keyboard focus rings
+- `--border` / `--input` / `--ring`: hairline separators and unmistakable keyboard focus rings
+- **Soft semantic pairs:** `--{success,warning,info,destructive}-soft` + `*-soft-foreground` so badges and alerts stay calm and legible in both themes.
+- **Chart palette:** harmonious `--chart-1`..`--chart-5` matched to the brand hue (no default AI rainbow mixes).
 
-## 3. Semantic status & data tokens
-- Define **soft status pairs** (`--success-soft` + `--success-soft-foreground`, and the same for `warning`, `info`, `destructive`) so badges and inline alerts stay calm and legible in both themes.
-- Define a harmonious `--chart-1`..`--chart-5` palette matched to the brand hue (avoid default AI rainbow mixes).
-- Never scatter raw Tailwind palette classes (`bg-blue-600`, `text-slate-500`) across feature code when a semantic token (`bg-primary`, `text-muted-foreground`) exists.
+## 2. Lean `DESIGN.md` Contract (Keep Scannable)
 
-## 4. Author a compact `DESIGN.md`
-Keep `DESIGN.md` concise and actionable, with these sections:
-1. **Visual direction:** product job, audience, tone, and focal-point rule.
-2. **Surface & color tokens:** table mapping semantic tokens to roles.
-3. **Typography & copy:** font roles, heading case, `tabular-nums`, active-voice CTA rule.
-4. **Component invariants:** shared primitives to reuse (page headers, empty states, action triggers, domain badges) and top anti-patterns banned in this repo.
-5. **Approved screen decisions:** section updated over time via `design-memory`.
+Keep `DESIGN.md` concise (~100–150 lines) so every agent reads it without context bloat; move verbose component recipes into on-demand `docs/design/*.md`:
+1. **Visual direction & vitality:** product job, audience, tone, focal-point rule, and where intentional color/contrast belongs (prevent washed-out grayscale drift).
+2. **Surface & color tokens:** compact table mapping semantic tokens to roles.
+3. **Typography & copy:** font roles, sentence/title case, `tabular-nums`, active-voice CTA rule.
+4. **Component & composition boundary:** reuse shared primitives and behaviors from `CATALOG.md`, **never** treat page layouts as fixed templates to copy verbatim—composition belongs to the screen's task.
+5. **Pointers:** link to `CATALOG.md`, `REJECTED.md`, `docs/design/benchmarks/`, and any automated design-guard ratchet.
 
-Add one short pointer to `DESIGN.md` in `AGENTS.md` / `CLAUDE.md` so future agents load it automatically.
+Add a 1-line pointer to `DESIGN.md`, `CATALOG.md`, and `REJECTED.md` in `AGENTS.md` / `CLAUDE.md`.
 
-## 5. Verify & report
-- Verify Light and Dark contrast on every new/modified token (surface vs canvas, foreground vs card, soft badge text vs soft badge fill, active tab/sidebar contrast).
-- Run typecheck/lint if CSS or component imports changed. Report created/updated files and any hardcoded color classes still worth migrating.
+## 3. Gallery, Catalog, Rejected Log & Benchmarks
+
+Read [references/library-and-benchmarks.md](references/library-and-benchmarks.md) for the exact folder layout, dev-only route guard, `CATALOG.md` / `REJECTED.md` formats, scoped rule-recording rules, and `docs/design/benchmarks/` guide.
+
+Key invariants:
+- **Dev-only safety:** Guard any showcase route with `if (process.env.NODE_ENV !== 'development') notFound()`; never query production APIs or add it to production navigation.
+- **Record only explicit decisions:** Only log patterns the user explicitly approved or rejected—never advisory review guesses. Replace superseded rules in place; never duplicate long prose between `DESIGN.md` and `CATALOG.md`.
+- **Pair bans with positive anchors:** A long `REJECTED.md` without visual benchmarks drives timid, flat UI. Keep 4–6 golden PNGs (Light/Dark × desktop/`360px`) in `docs/design/benchmarks/` mixing approved internal screens and external craft references.
+
+## 4. Verify & Report
+
+- Check Light and Dark contrast on every new/modified token (surface vs canvas, foreground vs card, soft badge pairs, active nav/tabs).
+- Run typecheck/lint (and any design-guard check) if code or CSS changed. Doc-only rule saves need no app test run.
+- Report files updated, tokens/rules recorded, and any legacy hardcoded color drift worth ratcheting via `make-it-a-rule`.

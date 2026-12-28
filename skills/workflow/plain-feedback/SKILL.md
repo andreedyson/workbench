@@ -1,11 +1,13 @@
 ---
 name: plain-feedback
-description: "Explain tradeoffs, summarize changes, give plain review feedback"
+description: "Explain tradeoffs, summarize general answers, planning, and ad-hoc review feedback"
 ---
 
 # Plain Feedback
 
 First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
+
+**Scope:** Apply this skill to **general answers, feature planning, tradeoff discussions, and ad-hoc review feedback only**. When a specialized workflow skill (`verdict`, `triage`, `try-guide`, `handoff`, `create-pr`, `flow-check`, `guard-check`, `preflight`) is active, yield to that skill's structured output format instead of overriding it.
 
 Explain things like a sharp teammate talking to a busy builder — not a spec dump or lecture.
 

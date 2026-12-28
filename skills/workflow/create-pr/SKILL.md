@@ -35,9 +35,10 @@ Write pull requests that a reviewer can scan in under 30 seconds: **why it exist
   - **Net-new features (no "Before" state):** Group concise bullets by user-facing area or layer.
   - **Strip diff noise:** Describe visual/behavioral intent—never dump raw Tailwind class chains (`bg-success`, `lg:min-w-72`), internal helper names, or line counts.
 - **Collapsible file map** — Add `<details><summary>Files changed (N)</summary>` with 1-line role notes per file (or grouped by layer for large PRs) so the main body stays uncluttered.
-- **`## Screenshots`** *(UI PRs only — omit if no images are provided)* — Compact `| Before | After |` image table.
+- **`## Screenshots`** *(UI PRs only — omit if no images are provided)* — Compact `| Before | After |` (or `Before | After | Benchmark` contact sheet from `verdict climb`) image table.
+- **`## Verdict review`** *(when `verdict` or `verdict climb` ran)* — Include the single compact score/delta table from `verdict` without duplicating it elsewhere.
 - **`## How to Verify`** — Give the reviewer a fast path:
-  - UI/feature PR: Role/account (username only, never passwords or `.env`) + exact route/menu path + 2–4 concrete observable checks.
+  - UI/feature PR: Role/account (username only, never passwords or `.env`) + exact route/menu path + 2–4 concrete observable checks (include Light/Dark, `360px` mobile, and worst-case empty/long-text states when UI changed).
   - Backend/tooling PR: 1–2 lines on how to observe the effect (endpoint, command, or test).
 - **`## Checks`** — Checkbox list:
   - `[x]` **Only** commands actually executed and verified (exact command + concise pass/fail scope).

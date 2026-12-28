@@ -1,45 +1,50 @@
 ---
 name: verdict
-description: "Scored, blunt 1–10 code and UI/UX review with separate review lanes, calibrated rubrics, and a 2-round ceiling"
+description: "Scored, blunt 1–10 code and UI/UX review with calibrated rubrics, latest flagship reviewers, and budget-gated UI hill-climb"
 ---
 
-# Verdict (Scored Code & UI Review)
+# Verdict (Scored Code & UI Review + Benchmarked UI Climb)
 
 First, read applicable project `AGENTS.md` files if present. Follow their workflow and give the closest applicable instructions precedence over this skill.
 
-Give the user a concise, blunt, evidence-based scored second opinion on settled changes: one coordinator, focused read-only reviewers per lane, zero debate agents, and a strict **2-round ceiling**. Match the user's language.
+Give an honest, evidence-based scored review on settled changes using focused read-only reviewers, calibrated rubrics, and strict token discipline. Match the user's language.
 
-## 1. Lanes & reviewer assignment
+## 1. Pick the Mode
+
+| Mode | When to use | Loop & Budget |
+| :--- | :--- | :--- |
+| **`verdict`** *(default)* | Normal PR or settled feature review (report-only; `verdict fix` authorizes fixes) | Separate lanes, strict **2-round ceiling** |
+| **`verdict quick`** | Small/medium PR or budget-tight check | 1 flagship reviewer on the primary lane |
+| **`verdict climb`** | Full screen or module UI redesign | **Benchmarked, blinded, gated hill-climb** (max 4 primary rounds + 1 cross-provider confirm → human taste checkpoint) |
+
+## 2. Lanes & Latest-Flagship Reviewer Rule
 | Lane | Focus |
 | :--- | :--- |
-| **Code** | Correctness, requirements, security, contracts, regressions, simplicity |
-| **UI — UX & flow** | Mental model, layout archetype, action discoverability, copy clarity, states, `360px` mobile ergonomics |
-| **UI — Visual & craft** | Visual hierarchy, focal point vs secondary strips, spacing/rhythm, typography, light/dark contrast, data viz, `DESIGN.md` / `refine-ui` craft |
+| **Code** | Correctness, requirements, security/RBAC, contracts, regressions, simplicity |
+| **UI — UX & flow** | Mental model, layout fit, action discoverability, copy clarity, worst-case data resilience, states, `360px` mobile ergonomics |
+| **UI — Visual & craft** | Visual hierarchy, focal point & visual vitality (anti-flatness), spacing/rhythm, typography, Light/Dark contrast, `DESIGN.md` / `refine-ui` craft |
 
-- **UI verdict** → both UI lanes. **Code verdict** → Code lane. **Both** → Code + UI lanes.
-- **Bare `verdict`** → auto-select relevant lanes from the diff and state why.
-- **Quick (`verdict quick`)** → 1 reviewer covering the primary lane (UX/UI for UI-only; Code for code/mixed).
-- **Model selection (portable):** If multi-model delegation is available in the harness, discover enabled models once per thread and assign distinct capable models across lanes (preferring a strong reasoning model for Code and vision-capable models for UI). Honor explicit user model overrides; never silently swap an unavailable requested model. If only a single model or no multi-model orchestrator is available, run isolated native subagents (or separate read-only review passes) and state the reviewer setup plainly.
+- **UI verdict** → both UI lanes. **Code verdict** → Code lane. **Bare `verdict`** → auto-select lanes from diff and state why.
+- **Latest flagship models only:** Discover enabled models once per thread via the harness catalog. Assign distinct providers using **only the newest flagship model per provider** for review—never previous-generation or legacy models. Honor explicit user model choices; never silently swap an unavailable requested model.
 
-## 2. Authorization, composition & token discipline
-- When paired with implementation skills (such as `bind-api` or `refine-ui`), let implementation settle first; `verdict` supplies the single review phase (no duplicate reviewer).
-- Standalone `"verdict this"` is **report-only**; `"make sure verdict agrees this is great"` (or similar approval) authorizes ordinary scoped fixes. Reviewers never edit files.
-- Keep handoffs compact (~500 words + focused paths/diff instructions, no full-file dumps); reviewers reply bluntly with only these items (`score/10` + inline sub-scores and any triggered cap, 1-line rationale, biggest remaining gap, limits, actionable findings). If a Code finding repeats a repo rule or invariant, flag it for `make-it-a-rule`.
-- Capture rendered UI evidence **once** and share across UI reviewers (no duplicate browser tours).
+## 3. Evidence, Mechanical Gate & Worst-Case Rule
+- Pin baseline revision + changed files; exclude unrelated dirty files. Capture rendered UI evidence **once per round** and share across UI reviewers.
+- **Zero-token gate before calling reviewers:** Run `typecheck`, `lint`, any repo design-guard test, the repo's isolated browser verification harness (Light/Dark × desktop/`360px`) when available, and the `refine-ui` worst-case stress checklist (long names, unbreakable emails, `0`/`1`/`1,000+` counts, missing fields, `200%` zoom). Fix mechanical breaks before spending reviewer tokens.
+- **If rendering is unavailable or blocked by login:** Name the exact blocker, mark UI lanes **`Incomplete`**, and **omit UI scores**—never substitute source reading or typecheck for visual approval.
 
-## 3. Evidence & rendered UI rule
-- Pin baseline revision + changed/new files; exclude unrelated pre-existing dirty files.
-- **UI lanes require fresh rendered evidence** of the current snapshot (desktop + `360px` mobile + affected states/dark mode if colors changed). Record route, viewport, actor/state, and snapshot revision.
-- **If rendering is unavailable or blocked by login:** name the exact blocker, mark the UI lane **`Incomplete`**, and **omit its score**—never substitute typecheck/source reading for visual approval. Code lane may still proceed.
+## 4. Standard Workflow (2-Round Ceiling)
+See [references/rubric-and-pr.md](references/rubric-and-pr.md) for the `/10` scale, `5 × (0–2)` sub-criteria, hard score caps, and PR table format.
+1. **Round 1:** Run read-only lanes on compact handoffs (~500 words + diff/paths + rendered evidence). Coordinator verifies citations, drops false positives, and reports baseline scores.
+2. **Fix (when authorized):** Coordinator fixes small items directly; implementation owner handles larger fixes.
+3. **Round 2:** Re-run fresh isolated reviewers on the fix delta + fresh recaptured evidence. Raise a sub-score only when fresh evidence proves the Round 1 defect is resolved. Stop after Round 2.
 
-## 4. Two-round workflow (strict ceiling)
-See [references/rubric-and-pr.md](references/rubric-and-pr.md) for the `/10` scale, UI `5 × (0–2)` sub-criteria, hard score caps, and PR comparison table format.
+## 5. Benchmarked UI Hill-Climb (`verdict climb`)
+Use for major UI redesigns so visual quality does not plateau at isolated `7.5–8/10` passes—without burning subscription quota:
+1. **Anchor against real benchmarks:** Every visual review pass MUST include `[Before, Candidate, 1–2 Benchmark PNGs]` from `docs/design/benchmarks/` (or approved sibling screens) across desktop + `360px` and Light + Dark.
+2. **Blind the judges:** Never tell reviewer subagents the target pass score or iteration count. Ask them to score `Before`, `Candidate`, and `Benchmark` side-by-side so ratings stay calibrated.
+3. **Gate by provider (token-safe):** Iterate against **1 flagship vision reviewer** (up to **4 rounds** max, medium effort) until `Candidate` has zero hard caps, beats `Before` by `≥ +1.5`, and lands within `0.5` of the `Benchmark`. **Only then** spawn **1 fresh cross-provider flagship reviewer** for confirmation.
+4. **Stop at the human taste checkpoint:** After the cross-provider check (or if 2 consecutive rounds stall by `< 0.2`), stop and show a compact **`Before | After | Benchmark` visual comparison** + top changes so the user can give a 1-line taste steer before spending more tokens.
 
-1. **Round 1 (before verdict fixes):** Run selected read-only review lanes. Coordinator verifies cited evidence, drops false positives, merges duplicates, and shows baseline scores + verified findings in chat.
-2. **Fix (when authorized):** Coordinator fixes small issues directly; implementation owner handles substantial fixes.
-3. **Round 2 (after fixes):** Automatically re-run the same lanes fresh on the fix delta + fresh recaptured UI evidence (new isolated review run, not an in-thread continuation). Raise any sub-score only when fresh evidence (`file:line`, test, or screenshot) proves the Round 1 defect is resolved.
-4. **Stop after Round 2:** Never launch a 3rd review or chase `10/10`. If no fixes were needed in Round 1, skip Round 2 and say so.
-
-## 5. Final output & PR description
-- Show one compact **Status (`Ready` | `Needs fixes` | `Incomplete`)** + **Comparison Table** (Round 1 → Round 2 → Change) in chat, listing actual reviewers, Code & UI sub-scores, fixed/open items, verification limits, and reviewed commit/snapshot.
-- If an associated PR exists (or is created in the same task), insert/update the single `## Verdict review` table section in the PR description and verify it saved. Never write review report files into the repo.
+## 6. Final Output & PR Description
+- Show **Status (`Ready` | `Needs fixes` | `Incomplete` | `Taste check`)** + compact **Comparison Table** in chat (listing actual reviewer models, sub-scores, benchmark delta when climbing, fixed/open items, and verification limits).
+- If an associated PR exists (or is created in the same task), insert/update the single `## Verdict review` section in the PR description. Never write review report files into the repo.
