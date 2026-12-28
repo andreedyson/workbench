@@ -17,7 +17,7 @@ Score every criterion **`0`** (broken / sloppy), **`1`** (passable with friction
 - If a finding repeats a repo rule or invariant, call it out as a candidate for `make-it-a-rule` instead of only patching one line.
 
 ### UI — UX & flow (`/10` = sum of 5 criteria × `0–2`, minus any hard cap)
-1. **Mental model & layout fit (`0–2`):** Layout archetype matches the page's job (full-width list for index pages, scannable rows for small monitoring lists, action-first queues for ops); scannable without decoding.
+1. **Mental model, layout fit & muscle memory (`0–2`):** Layout archetype matches the page's job (full-width list for index pages, scannable rows for small monitoring lists, action-first queues for ops); preserves familiar navigation, terminology, and daily workflows for existing users without narrowing brand/login copy to a subset of modules.
 2. **Action discoverability (`0–2`):** Primary CTA and everyday actions sit beside the row/status they affect, not buried in overflow menus.
 3. **Clarity, copy & worst-case text (`0–2`):** Plain labels, untruncated primary names, free of duplicate badges or noisy copy; holds up with realistic worst-case data (long multi-word names, unbreakable emails, 1-letter names, missing optional fields, `0`/`1`/`1,000+` counts).
 4. **States, edge cases & keyboard (`0–2`):** Empty, loading, error, pending-lock, and confirmation states work cleanly; primary flow works keyboard-only with visible focus rings and Escape/focus return on dialogs.
@@ -71,6 +71,7 @@ Status: Taste check · Primary rounds: 3/4 · Cross-provider confirm: 1/1
 | Cross-provider confirm (Flagship B) | 6.4/10 | 8.6/10 | 8.6/10 | +2.2 |
 
 - **Sub-scores (confirm):** UX `9/10` · Visual `8.5/10` · Worst-case stress: passed (`360px`, long names, `0`/`1`/`1,000+`, Light/Dark)
+- **Annotated comparison sheet:** `<path/to/wave-annotated.png>` (numbered pins, circles, and arrows paired with per-screen legend)
 - **Top visual upgrades:** <3 tight bullets comparing Before → After>
-- **Next:** Review the Before | After | Benchmark contact sheet and confirm ship or 1-line taste steer.
+- **Next:** Review the annotated Before | After | Benchmark sheet and confirm ship or 1-line taste steer.
 ```
