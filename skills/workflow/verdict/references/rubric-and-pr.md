@@ -66,8 +66,8 @@ Omit unused lanes/columns. Use `Not run` or `Incomplete (<reason>)` for missing 
 </details>
 ```
 
-### Benchmarked UI climb (`verdict climb`)
-Report one clean overall score per round (average of UX & Visual, or the lower of the two when a blocker cap applies) so the progression from `Before` to `Final confirm` is scannable in 5 seconds, and list the separate UX / Visual scores per model inside `<details>`:
+### Benchmarked UI climb (`verdict climb` & `verdict mini`)
+Report one clean overall score per round (average of UX & Visual, or the lower of the two when a blocker cap applies) so the progression from `Before` to `Final` is scannable in 5 seconds, and list per-model UX / Visual scores inside `<details>` (for `verdict mini`, this is just the 1 outside judge and 1–2 rounds):
 
 ```markdown
 ## Verdict review

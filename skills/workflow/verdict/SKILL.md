@@ -15,7 +15,8 @@ Give an honest, evidence-based scored review on settled changes using focused re
 | :--- | :--- | :--- |
 | **`verdict`** *(default)* | Normal PR or settled feature review (report-only; `verdict fix` authorizes fixes) | Separate lanes, strict **2-round ceiling** |
 | **`verdict quick`** | Small/medium PR or budget-tight check | 1 flagship reviewer on the primary lane |
-| **`verdict climb`** | Full screen or module UI redesign | **Benchmarked, blinded, gated hill-climb** (max 4 primary rounds + 1 cross-provider confirm → human taste checkpoint) |
+| **`verdict mini`** | Card, section, or single-page UI redesign | **1-anchor, 1-judge mini climb** (max 1 fix + 1 re-check → Before/After handoff) |
+| **`verdict climb`** | Full module or multi-screen UI redesign | **Benchmarked, blinded, gated hill-climb** (max 4 primary rounds + 1 cross-provider confirm → human taste checkpoint) |
 
 ## 2. Lanes & Latest-Flagship Reviewer Rule
 | Lane | Focus |
@@ -38,14 +39,21 @@ See [references/rubric-and-pr.md](references/rubric-and-pr.md) for the `/10` sca
 2. **Fix (when authorized):** Coordinator fixes small items directly; implementation owner handles larger fixes.
 3. **Round 2:** Re-run fresh isolated reviewers on the fix delta + fresh recaptured evidence. Raise a sub-score only when fresh evidence proves the Round 1 defect is resolved. Stop after Round 2.
 
-## 5. Benchmarked UI Hill-Climb (`verdict climb`)
+## 5. Small UI Redesign (`verdict mini`)
+Use for a **card, section, or single-page redesign** when a full multi-model climb is overkill, but you still want it polished before showing the user:
+1. **Anchor to 1 real reference:** Compare against 1 approved sibling screen in the app (or 1 benchmark PNG in `docs/design/benchmarks/`). If a single page's layout direction is unclear, run `layout-lab` first before editing app code.
+2. **Build + 0-token gate:** Redesign with `refine-ui` (worst-case data, Light/Dark, desktop + `360px`) and capture Before/After screenshots.
+3. **1 outside flagship vision judge + auto-fix:** Send `[Before, New, 1 Anchor]` to **1 different latest flagship vision model** (blinded). Auto-fix any verified defects, recapture screenshots, and run at most **1 re-check** (stop cleanly once 0 blockers remain).
+4. **Show clean Before/After + score progression:** Present the Before/After visuals and the short `Before` → `Round 1` → `Final` score table (no sub-score tables, no jargon).
+
+## 6. Benchmarked UI Hill-Climb (`verdict climb`)
 Use for major UI redesigns so visual quality does not plateau at isolated `7.5–8/10` passes—without burning subscription quota:
 1. **Anchor against real benchmarks:** Every visual review pass MUST include `[Before, Candidate, 1–2 Benchmark PNGs]` from `docs/design/benchmarks/` (or approved sibling screens) across desktop + `360px` and Light + Dark.
 2. **Blind the judges & guard user familiarity:** Never tell reviewer subagents the target pass score or iteration count. Ask them to score `Before`, `Candidate`, and `Benchmark` side-by-side, explicitly checking that existing users' muscle memory (familiar nav, labels, workflows) is preserved and that scoping edits to live modules never narrows brand/login/onboarding copy.
 3. **Gate by provider (token-safe):** Iterate against **1 flagship vision reviewer** (up to **3–4 rounds** max, medium effort) until `Candidate` has zero hard caps, beats `Before` by `≥ +1.5`, and lands within `0.5` of the `Benchmark`. **Only then** spawn fresh cross-provider flagship reviewer(s) for confirmation (at most 1 re-check if verified defects remain; stop cleanly once zero blockers remain rather than chasing score perfection).
 4. **Annotated Before | After sheet & taste checkpoint:** Generate an **annotated Before | After comparison sheet** with **numbered pins, circles, and directional arrows** pointing directly to each changed element plus a compact per-screen numbered legend, and pause for a 1-line human taste check before merging or climbing further.
 
-## 6. Final Output & PR Description
+## 7. Final Output & PR Description
 - Write for a human reviewer, not an AI grader: **plain English, no slash-pair delta soup (`−0.3 / −0.2`), no internal jargon (`Candidate`, `Benchmark Anchor`, `hard cap` → use `New`, `Reference bar`, `blocker`), and no round-by-round prose paragraphs**.
 - Always show the **full score journey** cleanly (`Before` → `Round 1` → each follow-up round → `Final confirm` against the target/reference bar) with a 1-line note on what changed in each round so the user can follow the progression at a glance.
 - Keep the `5 × (0–2)` criteria internal to calibrate judges (whole `0`, `1`, or `2` only—never fake decimals like `1.7` or `1.8`). **Do not** print the `0–2` sub-score breakdown table in PRs or chat.

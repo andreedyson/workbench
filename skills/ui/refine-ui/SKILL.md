@@ -45,5 +45,5 @@ Every redesign or new screen must automatically survive realistic ugly data—ne
 ## 5. Verify & escalate
 
 1. **Mechanical checks first (0 review tokens):** Run targeted `typecheck`, `lint`, any repo design-guard test, and the repo's isolated verification harness (Light/Dark × desktop/`360px`) when available. Fix every mechanical or stress-test break before asking for visual review.
-2. **Focused polish / small tweaks:** Inspect the rendered result (desktop + `360px`, Light + Dark), fix any flaw, and report concisely what changed, what held up under worst-case data, and anything left unverified.
-3. **Full page / module redesigns:** Hand off seamlessly into **`verdict climb`** (anchored against `docs/design/benchmarks/` + before/after screenshots) for budget-gated multi-round visual hill-climbing rather than stopping at a single self-check.
+2. **Card, section, or single-page redesigns:** Hand off to **`verdict mini`** (anchored to 1 approved sibling screen or benchmark PNG, 1 outside flagship vision judge, auto-fix + max 1 re-check, then show clean Before/After + score progression).
+3. **Full module / multi-screen redesigns:** Hand off seamlessly into **`verdict climb`** (anchored against `docs/design/benchmarks/` + before/after screenshots) for budget-gated multi-round visual hill-climbing rather than stopping at a single self-check.
