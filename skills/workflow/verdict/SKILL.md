@@ -46,5 +46,8 @@ Use for major UI redesigns so visual quality does not plateau at isolated `7.5�
 4. **Annotated Before | After sheet & taste checkpoint:** Generate an **annotated Before | After comparison sheet** with **numbered pins, circles, and directional arrows** pointing directly to each changed element plus a compact per-screen numbered legend, and pause for a 1-line human taste check before merging or climbing further.
 
 ## 6. Final Output & PR Description
-- Show **Status (`Ready` | `Needs fixes` | `Incomplete` | `Taste check`)** + compact **Comparison Table** in chat (listing actual reviewer models, sub-scores, benchmark delta when climbing, fixed/open items, and verification limits).
+- Write for a human reviewer, not an AI grader: **plain English, no slash-pair delta soup (`−0.3 / −0.2`), no internal jargon (`Candidate`, `Benchmark Anchor`, `hard cap` → use `New`, `Reference bar`, `blocker`), and no round-by-round prose paragraphs**.
+- Always show the **full score journey** cleanly (`Before` → `Round 1` → each follow-up round → `Final confirm` against the target/reference bar) with a 1-line note on what changed in each round so the user can follow the progression at a glance.
+- Keep the `5 × (0–2)` criteria internal to calibrate judges (whole `0`, `1`, or `2` only—never fake decimals like `1.7` or `1.8`). **Do not** print the `0–2` sub-score breakdown table in PRs or chat.
+- Put per-model score breakdowns and extra verification notes inside a collapsed `<details><summary>AI review details (per-model scores)</summary>` block in the PR (see [references/rubric-and-pr.md](references/rubric-and-pr.md)).
 - If an associated PR exists (or is created in the same task), insert/update the single `## Verdict review` section in the PR description. Never write review report files into the repo.

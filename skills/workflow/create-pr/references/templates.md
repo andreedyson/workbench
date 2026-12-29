@@ -9,7 +9,10 @@ Use these as structural references—always write in English and omit any sectio
 Tightens the dashboard progress card and assessment header to remove filter clutter, prevent clipped semester badges, and balance the module grid.
 
 > [!NOTE]
-> UI-only refactor — no API, schema, or data-fetching changes.
+> **Status:** Ready for taste check · 0 blockers · 1 minor note
+> **Scope:** UI-only refactor — no API, schema, or data-fetching changes.
+> **What to eyeball:** 1) **"Remind N teachers"** inline in the progress header · 2) Single-line underline tabs on narrow widths · 3) Balanced 6/6 module grid.
+> **Known leftovers:** Long teacher names wrap to 2 lines on `360px` phones (non-blocking).
 
 ## What Changed
 
@@ -39,8 +42,9 @@ Tightens the dashboard progress card and assessment header to remove filter clut
   - Progress rows align cleanly with right-aligned **"Remind"** buttons.
 
 ## Checks
-- [x] `pnpm check` — typecheck, lint, and unit tests passed
-- [ ] Visual check in browser (Light & Dark mode)
+- [x] **Code checks:** `pnpm check` (typecheck, lint, unit tests passed)
+- [x] **Visual & stress checks:** Desktop + `360px` mobile, Light/Dark, worst-case text & counts passed
+- [ ] **Remaining for reviewer:** Quick browser click-through in Light & Dark mode
 ```
 
 ---
@@ -91,15 +95,39 @@ Adds an approval workflow for draft invoices so managers can review, approve, or
 
 ---
 
-## 3. Optional Screenshots Block (UI PRs)
+## 3. Optional Screenshots + Verdict Block (UI Redesign PRs)
 
-Include only when actual screenshots are provided:
+Use **one** consistent visual format (annotated Before | After sheet OR a `| Before | After |` table), followed by the clean score progression with per-model details collapsed:
 
 ```markdown
 ## Screenshots
 | Before | After |
 | :---: | :---: |
 | ![Before](url-before) | ![After](url-after) |
+
+## Verdict review
+
+**Ready for taste check** — Major upgrade over Before, matches reference bar (`~8.7/10`), 0 blockers across Gemini, GPT & Claude.
+
+| Stage | Score (out of 10) | What changed |
+| :--- | :---: | :--- |
+| Before (original) | 6.5 | Baseline before redesign |
+| Round 1 (first redesign) | 8.0 | New summary layout, clearer hierarchy, fixed 360px overflow |
+| Round 2 | 8.7 | Tightened spacing, clearer action labels, fixed contrast |
+| Final confirm (3 models) | 8.8 *(Target: ~8.7)* | Confirmed by Gemini, GPT & Claude — 0 blockers |
+
+<details>
+<summary>AI review details (per-model scores &amp; notes)</summary>
+
+| Reviewer | Before (UX / Visual) | Final (UX / Visual) | Reference bar |
+| :--- | :---: | :---: | :---: |
+| Gemini 4 Neon (high) | 6.5 / 6.5 | 8.7 / 8.8 | 9.0 |
+| GPT-6.3 Astra (medium) | 7.0 / 7.5 | 9.0 / 8.9 | 9.5 |
+| Claude Opus 5.6 (medium) | 6.5 / 6.5 | 8.5 / 8.5 | 8.6 |
+
+- **Verification:** Desktop + 360px, Light/Dark, worst-case text & counts passed; reviewers judged screenshots (no live click-through).
+
+</details>
 ```
 
 ---

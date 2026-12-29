@@ -1,8 +1,8 @@
 # Verdict Rubric, UI Checklist & PR Table
 
-## Score rubric (keep Code and UI scores separate; never average away a blocker)
+## Score rubric (internal judge calibration; never average away a blocker)
 
-Score every criterion **`0`** (broken / sloppy), **`1`** (passable with friction), or **`2`** (sharp & intentional), then report the breakdown inline (e.g., `8/10 (Correct 2 · Safety 2 · Contracts 2 · Simple 1 · Proof 1)`).
+Score every criterion strictly as a whole integer — **`0`** (broken / sloppy), **`1`** (passable with friction), or **`2`** (sharp & intentional). Never use fractional sub-scores like `1.7` or `1.8`. Use the 5 criteria internally to calibrate the `/10` score, but **do not dump the `0–2` sub-score table into PRs or chat** — surface only the clean `/10` progression, real defects fixed, and any remaining minor notes.
 
 ### Code lane (`/10` = sum of 5 criteria × `0–2`, minus any hard cap)
 1. **Correctness (`0–2`):** Solves the stated requirement with real edge cases handled (empty, null, boundary, concurrency).
@@ -36,42 +36,62 @@ Even if the 5-criterion sum is higher, apply the lowest triggered cap and state 
 - **Cap `≤ 6/10`:** Functionally works, but feels cluttered/generic or timidly flat/washed-out, buries primary actions, or violates `DESIGN.md` / `REJECTED.md`.
 - **Calibration:** `6–7` = average working UI · `8` = clean & well-considered · `9` = sharp craft matching/beating repo benchmarks with zero verified defects · `10` = rare/exceptional. Separate defects from optional taste advice.
 
-## Compact comparison tables (chat & PR description)
+## Human-friendly Verdict section (chat & PR description)
 
-Omit unused lanes. Use `Not run` or `Incomplete (<reason>)` for missing rounds—never estimate post-fix scores. On follow-up rounds, cite the exact `file:line`, test, or screenshot behind any raised sub-score.
+Omit unused lanes/columns. Use `Not run` or `Incomplete (<reason>)` for missing rounds—never estimate post-fix scores.
+- **Show the full score journey** (`Before` → `Round 1` → every intermediate round → `Final confirm` against the target/reference bar) in one clean table with a short plain-English note on what changed in each round.
+- **No slash-pair delta soup** (`−0.3 / −0.2`), **no `0–2` sub-score tables**, and **no multi-paragraph reviewer narration**.
+- Tuck per-model scores and verification details inside a collapsed `<details>` block so the main PR stays effortless to scan.
 
-### Standard 2-round table
+### Standard 2-round table (`verdict`)
 ```markdown
 ## Verdict review
 
-Status: Ready · Rounds completed: 2/2
+**Ready** — Passed across Flagship A, B & C with 0 blockers.
 
-| Area | Reviewer | Round 1 (before fixes) | Round 2 (after fixes) | Change |
-| :--- | :--- | :---: | :---: | :---: |
-| Code | Flagship A | 7/10 | 9/10 | +2 |
-| UI (UX & flow) | Flagship B | 6/10 | 8/10 | +2 |
-| UI (Visual & craft) | Flagship C | 7/10 | 9/10 | +2 |
+| Stage | Code | UX | Visual | What changed |
+| :--- | :---: | :---: | :---: | :--- |
+| Round 1 (initial) | 7/10 | 6/10 | 7/10 | Baseline review findings |
+| Round 2 (after fixes) | 9/10 | 8/10 | 9/10 | Fixed RBAC guard, mobile wrapping, dark-mode contrast |
 
-- **Sub-scores (latest):** Code `9/10` (Correct 2 · Safety 2 · Contracts 2 · Simple 1 · Proof 2) · UX `8/10` (Fit 2 · Actions 2 · Copy/Worst-case 2 · States/A11y 1 · Mobile 1) · Visual `9/10` (Hierarchy/Vitality 2 · Rhythm 2 · Type 2 · Contrast 2 · Craft 1)
-- **Fixed:** <brief summary of verified fixes>
-- **Open:** <remaining issues, or none within reviewed scope>
+<details>
+<summary>AI review details (models &amp; notes)</summary>
+
+- **Reviewers:** Code: Flagship A · UX: Flagship B · Visual: Flagship C
+- **Fixed:** <brief list of verified fixes>
+- **Open (non-blocking):** <remaining minor notes, or none>
 - **Verification:** <checks + rendered routes/viewports; material gaps>
 - **Reviewed state:** <commit SHAs or uncommitted snapshot>
+
+</details>
 ```
 
-### Benchmarked `verdict climb` table
+### Benchmarked UI climb (`verdict climb`)
+Report one clean overall score per round (average of UX & Visual, or the lower of the two when a blocker cap applies) so the progression from `Before` to `Final confirm` is scannable in 5 seconds, and list the separate UX / Visual scores per model inside `<details>`:
+
 ```markdown
-## Verdict review (UI climb)
+## Verdict review
 
-Status: Taste check · Primary rounds: 3/4 · Cross-provider confirm: 1/1
+**Ready for taste check** — Major upgrade over Before, matches reference bar (`~8.7/10`), 0 blockers across Gemini, GPT & Claude.
 
-| Reviewer | Before | Candidate (latest) | Benchmark Anchor | Delta vs Before |
-| :--- | :---: | :---: | :---: | :---: |
-| Primary vision judge (Flagship A) | 6.5/10 | 8.8/10 | 8.7/10 | +2.3 |
-| Cross-provider confirm (Flagship B) | 6.4/10 | 8.6/10 | 8.6/10 | +2.2 |
+| Stage | Score (out of 10) | What changed |
+| :--- | :---: | :--- |
+| Before (original) | 6.5 | Baseline before redesign |
+| Round 1 (first redesign) | 8.0 | New summary layout, clearer hierarchy, fixed 360px overflow |
+| Round 2 | 8.7 | Tightened spacing, clearer action labels, fixed contrast |
+| Final confirm (3 models) | 8.8 *(Target: ~8.7)* | Confirmed by Gemini, GPT & Claude — 0 blockers |
 
-- **Sub-scores (confirm):** UX `9/10` · Visual `8.5/10` · Worst-case stress: passed (`360px`, long names, `0`/`1`/`1,000+`, Light/Dark)
-- **Annotated comparison sheet:** `<path/to/wave-annotated.png>` (numbered pins, circles, and arrows paired with per-screen legend)
-- **Top visual upgrades:** <3 tight bullets comparing Before → After>
-- **Next:** Review the annotated Before | After | Benchmark sheet and confirm ship or 1-line taste steer.
+<details>
+<summary>AI review details (per-model scores &amp; notes)</summary>
+
+| Reviewer | Before (UX / Visual) | Final (UX / Visual) | Reference bar |
+| :--- | :---: | :---: | :---: |
+| Gemini 4 Neon (high) | 6.5 / 6.5 | 8.7 / 8.8 | 9.0 |
+| GPT-6.3 Astra (medium) | 7.0 / 7.5 | 9.0 / 8.9 | 9.5 |
+| Claude Opus 5.6 (medium) | 6.5 / 6.5 | 8.5 / 8.5 | 8.6 |
+
+- **Known leftovers (non-blocking):** <1-line plain English items, or none>
+- **Verification:** Desktop + 360px, Light/Dark, worst-case text & counts passed; reviewers judged screenshots (no live click-through).
+
+</details>
 ```

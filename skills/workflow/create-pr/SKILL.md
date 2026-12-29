@@ -27,22 +27,23 @@ Write pull requests that a reviewer can scan in under 30 seconds: **why it exist
 ## 3. Title & Description Rules
 - **Title:** Match the repo's commit convention (default: `<type>(<scope>): <imperative lowercase summary>`, ≤ 72 chars, no trailing period). Reflect the actual diff—never exaggerate scope.
 - **`## Summary`** — 1–2 sentences on the problem solved and user-facing outcome (plus `Closes #123` or spec link if applicable). Never open with a raw file list.
-- **High-signal callout (optional, right under Summary)** — Use a GitHub Alert when it saves reviewer time:
-  - `> [!NOTE]` for clear scope boundaries (e.g., UI-only refactor, no API/schema changes).
-  - `> [!IMPORTANT]` or `> [!WARNING]` for migrations, env vars, feature flags, or breaking changes.
+- **Human Review Card (right under `## Summary`)** — Use a single GitHub Alert so the reviewer knows in 5 seconds whether it's ready and where to look:
+  - `> [!NOTE]` with **Status** (`Ready for taste check` / `Ready to merge` / `Needs decision` · blocker/note count), **What to eyeball** (the 2–3 biggest changes or judgment calls), **Scope** (e.g., UI-only, no API/DB changes), and **Known leftovers** (1-line non-blocking notes, if any).
+  - Use `> [!IMPORTANT]` or `> [!WARNING]` instead (or below it) when there are migrations, env vars, feature flags, or breaking changes.
 - **`## What Changed`** — Pick the cleanest format for the diff:
   - **UI redesigns, refactors, or behavior changes:** Use a compact `| Area | Before | After |` table (3–6 rows) so reviewers scan the delta in seconds.
   - **Net-new features (no "Before" state):** Group concise bullets by user-facing area or layer.
   - **Strip diff noise:** Describe visual/behavioral intent—never dump raw Tailwind class chains (`bg-success`, `lg:min-w-72`), internal helper names, or line counts.
 - **Collapsible file map** — Add `<details><summary>Files changed (N)</summary>` with 1-line role notes per file (or grouped by layer for large PRs) so the main body stays uncluttered.
-- **`## Screenshots`** *(UI PRs only — omit if no images are provided)* — Compact `| Before | After |` (or `Before | After | Benchmark` contact sheet from `verdict climb`) image table.
-- **`## Verdict review`** *(when `verdict` or `verdict climb` ran)* — Include the single compact score/delta table from `verdict` without duplicating it elsewhere.
+- **`## Screenshots`** *(UI PRs only — omit if no images are provided)* — Pick **one** clean, consistent format across the PR: either one annotated Before | After comparison sheet per screen, or a simple `| Before | After |` image table. Place right above `## Verdict review`. Do not mix giant multi-screen sheets with nested closeup/overview `<details>` folders.
+- **`## Verdict review`** *(when `verdict` or `verdict climb` ran)* — Include the single human-friendly verdict summary + clean score-progression table (`Before` → `Round 1` → … → `Final confirm`) from `verdict`, with per-model scores tucked inside `<details>`. Never dump `0–2` sub-score tables or round-by-round prose paragraphs.
 - **`## How to Verify`** — Give the reviewer a fast path:
   - UI/feature PR: Role/account (username only, never passwords or `.env`) + exact route/menu path + 2–4 concrete observable checks (include Light/Dark, `360px` mobile, and worst-case empty/long-text states when UI changed).
   - Backend/tooling PR: 1–2 lines on how to observe the effect (endpoint, command, or test).
-- **`## Checks`** — Checkbox list:
-  - `[x]` **Only** commands actually executed and verified (exact command + concise pass/fail scope).
-  - `[ ]` Remaining manual checks for the reviewer (e.g., browser Light/Dark or mobile check).
+- **`## Checks`** — Keep it grouped into **2–4 scannable lines** (never a 10-row list of individual capture counts):
+  - `[x]` **Code checks:** exact commands run & passed (typecheck, lint, tests).
+  - `[x]` **Visual & stress checks:** desktop + `360px` mobile, Light/Dark, worst-case data (when UI changed).
+  - `[ ]` **Remaining for reviewer:** anything not run (e.g., `pnpm build`, quick browser click-through).
 
 See [references/templates.md](references/templates.md) for ready-to-use Before/After, Large/Full-Stack, and Screenshot examples.
 
