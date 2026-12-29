@@ -23,9 +23,9 @@ Each direction must represent a **real structural leap**—never the same layout
 
 Respect `DESIGN.md` and `REJECTED.md`, use realistic domain data in the app's language (never lorem ipsum), and mark one direction **(Recommended)**. If the user asked for text directions first, stop here and wait for their pick.
 
-## 3. Build visual previews (2 modes)
-- **Mode A — Single unified interactive HTML switcher (default):** Build one standalone `.html` preview outside the repo (or inline via `html_preview` + `html_render`) with a Direction switcher (1/2/3 + Recommended badge), Light/Dark toggle wired to real tokens, Desktop vs `360px` mobile toggle, and key state toggles (healthy, action-needed, empty, worst-case long text). If asked to preview only one direction, render that focused preview cleanly.
-- **Mode B — Parallel multi-agent mocks or motion prototype (optional, high-impact surfaces):** When multi-model delegation is available and the user wants divergent visual concepts (or a top-3 motion prototype / master-derived artwork variants), follow [references/parallel-mocks.md](references/parallel-mocks.md) to spawn 2 parallel design subagents writing distinct scratch HTML mocks, then inspect and compare both before porting.
+## 3. Build visual previews (2 options)
+- **Interactive Switcher (default):** Build one standalone `.html` preview outside the repo (or inline via `html_preview` + `html_render`) with a Direction switcher (1/2/3 + Recommended badge), Light/Dark toggle wired to real tokens, Desktop vs `360px` mobile toggle, and key state toggles (healthy, action-needed, empty, worst-case long text). If asked to preview only one direction, render that focused preview cleanly.
+- **Parallel Mocks (optional, high-impact surfaces):** When multi-model delegation is available and the user wants divergent visual concepts (or a top-3 motion prototype / master-derived artwork variants), follow [references/parallel-mocks.md](references/parallel-mocks.md) to spawn 2 parallel design subagents writing distinct scratch HTML mocks, then inspect and compare both before porting.
   - Never replace an approved raster/3D hero image with a flat CSS approximation; generate matching variants from the approved master image instead.
 
 ## 4. Present a compact decision table and stop

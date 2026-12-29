@@ -1,6 +1,6 @@
 # Parallel Visual Mocks & Motion Prototypes
 
-Reference for `layout-lab` Mode B when multi-model delegation is available and the user wants divergent HTML mocks or motion prototypes for a high-impact surface (hero, dashboard centerpiece, share card, modal/sheet, or landing section).
+Reference for `layout-lab` **Parallel Mocks** when multi-model delegation is available and the user wants divergent HTML mocks or motion prototypes for a high-impact surface (hero, dashboard centerpiece, share card, modal/sheet, or landing section).
 
 For multi-screen parallel code implementation on disjoint files, use your orchestration/fan-out workflow (`dispatch` or worktree delegation) rather than this exploration reference.
 

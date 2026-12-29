@@ -9,9 +9,9 @@ First, read applicable project `AGENTS.md` files if present. Follow their workfl
 
 Give an honest, evidence-based scored review on settled changes using focused read-only reviewers, calibrated rubrics, and strict token discipline. Match the user's language.
 
-## 1. Pick the Mode
+## 1. Pick the Scope (Plain English)
 
-| Mode | When to use | Loop & Budget |
+| Command | When to use | Loop & Budget |
 | :--- | :--- | :--- |
 | **`verdict`** *(default)* | Normal PR or settled feature review (report-only; `verdict fix` authorizes fixes) | Separate lanes, strict **2-round ceiling** |
 | **`verdict quick`** | Small/medium PR or budget-tight check | 1 flagship reviewer on the primary lane |
@@ -27,6 +27,11 @@ Give an honest, evidence-based scored review on settled changes using focused re
 
 - **UI verdict** → both UI lanes. **Code verdict** → Code lane. **Bare `verdict`** → auto-select lanes from diff and state why.
 - **Latest flagship models only:** Discover enabled models once per thread via the harness catalog. Assign distinct providers using **only the newest flagship model per provider** for review—never previous-generation or legacy models. Honor explicit user model choices; never silently swap an unavailable requested model.
+- **Recommended reviewer roles (never review with the model that built it):**
+  - **Primary UI vision judge (`verdict mini` & `verdict climb` rounds):** `gemini-4-neon` (`high`) for blunt, zero-fluff visual critique without burning Opus quota.
+  - **Final cross-provider confirm (`verdict climb`):** `gpt-6.3-astra` (`medium`) when Opus built the UI, or `claude-opus-5-6` (`medium`) when Astra/Neon built it.
+  - **Code & architecture lane:** `gpt-6.3-astra` (`medium`) or `claude-opus-5-6` (`medium`) on a different provider from the builder.
+  - **Opus 5.6 diff guard:** Whenever `claude-opus-5-6` edited code, check `git diff --stat` and the real diff to confirm it stayed strictly inside scope and made no silent unrequested edits.
 
 ## 3. Evidence, Mechanical Gate & Worst-Case Rule
 - Pin baseline revision + changed files; exclude unrelated dirty files. Capture rendered UI evidence **once per round** and share across UI reviewers.

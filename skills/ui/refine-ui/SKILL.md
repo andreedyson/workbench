@@ -42,8 +42,12 @@ Every redesign or new screen must automatically survive realistic ugly data—ne
 - **Structural CSS armor:** `min-w-0` on flex/grid text columns, `shrink-0` on avatars/icons/trailing actions, `overflow-wrap: anywhere` on unbreakable strings, explicit wrap vs. truncate vs. clamp per field (never truncate comparable numbers, dates, or amounts).
 - **Responsive & accessibility floor:** Zero horizontal page scroll at `360px` (tables scroll internally), intact at `200%` zoom, `44px` touch targets, `16px` mobile inputs, keyboard-only completion, and full Light/Dark contrast parity.
 
-## 5. Verify & escalate
+## 5. Model roles, verify & escalate
 
+- **Recommended model split (when delegating across providers):**
+  - **Taste-sensitive UI/layout builds:** `claude-opus-5-6` (`medium`) — always diff-check `git diff --stat` with another model afterward so no silent out-of-scope edits slip in.
+  - **Data/table-heavy or mechanical UI builds:** `gpt-6.3-astra` (`medium`).
+  - **Visual QA & primary vision judge:** `gemini-4-neon` (`high`) for blunt, zero-fluff visual critique.
 1. **Mechanical checks first (0 review tokens):** Run targeted `typecheck`, `lint`, any repo design-guard test, and the repo's isolated verification harness (Light/Dark × desktop/`360px`) when available. Fix every mechanical or stress-test break before asking for visual review.
-2. **Card, section, or single-page redesigns:** Hand off to **`verdict mini`** (anchored to 1 approved sibling screen or benchmark PNG, 1 outside flagship vision judge, auto-fix + max 1 re-check, then show clean Before/After + score progression).
-3. **Full module / multi-screen redesigns:** Hand off seamlessly into **`verdict climb`** (anchored against `docs/design/benchmarks/` + before/after screenshots) for budget-gated multi-round visual hill-climbing rather than stopping at a single self-check.
+2. **Card, section, or single-page redesign:** Hand off to **`verdict mini`** (1 reference screen, 1 outside vision judge—default `gemini-4-neon`, auto-fix + max 1 re-check → clean Before/After + score progression).
+3. **Full module or multi-screen redesign:** Hand off to **`verdict climb`** (benchmarked multi-round visual climb with `gemini-4-neon` → cross-provider confirm with `gpt-6.3-astra` or `claude-opus-5-6` → annotated Before/After sheet).
