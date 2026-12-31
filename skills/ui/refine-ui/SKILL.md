@@ -26,6 +26,7 @@ Run a fast 2-pass plan before touching JSX/CSS (see [references/art-direction.md
 2. **Avoid both extremes:**
    - **Kill AI slop:** No card-in-card nesting, border-only flat surfaces, colored left/top accent stripes, ALL-CAPS wide-tracked eyebrows, glows/blur blobs/pulsing icons, gradient text, `Sparkles`/emoji/em-dashes in UI copy, default purple/rainbow palettes, or big-count+progress-bar headers (see [references/ban-list.md](references/ban-list.md)).
    - **Kill timid grayscale flatness:** Do not drain the screen into washed-out grey-on-white just to dodge bans. Ensure unmistakable primary CTA contrast, crisp active states, a real visual anchor (data viz, strong typographic hierarchy, or domain artwork), and clear separation between focal and secondary areas.
+3. **Translate feeling words into concrete properties:** When the request uses vague cues (*"interesting"*, *"waste of white space"*, *"overwhelming"*, *"modern"*), name the exact UI property you are changing in 1 short line (e.g., *focal anchor*, *information density*, *double padding*, *vertical rhythm*, *progressive disclosure*, *competing CTAs*) so the user sees the precise term in context.
 
 ## 3. Scope, craft & copy
 

@@ -18,6 +18,7 @@ Explain things like a sharp teammate talking to a busy builder — not a spec du
 3. **15-second scan.** Prefer 5–12 lines total for normal feedback. Use short bullets (1–2 lines each) and plain headings. Go deeper only when asked or when a change truly spans multiple modules.
 4. **Impact over internals.** Explain *what changes for the user or what could break*, not internal helper names, file-by-file diffs, or abstract architecture theory.
 5. **Stay honest.** Never drop real risks, DB migration needs, open decisions, or skipped checks just to sound brief — put each in one clear line.
+6. **Name the real property behind vague words.** When the user describes a feeling (*"make it interesting"*, *"waste of white space"*, *"overwhelming"*, *"fix it"*), briefly name the concrete frontend, backend, or workflow term you're targeting (e.g., *dead space*, *double padding*, *progressive disclosure*, *idempotency*, *blast radius*) in 1 short phrase so the user builds shared vocabulary without a lecture.
 
 ## Format by Situation
 
